@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Personal Portfolio of Raisul Islam Likhon — Android, Flutter & Full-Stack Developer, Creator of DIU Campus Schedule. Building reactive native mobile apps and resilient automation architectures.">
+    <meta name="keywords"
+        content="Likhon, Raisul Islam Likhon, Likhon545466, Android Developer, Flutter, Jetpack Compose, Kotlin, Python, Scraper, Software Engineer, Portfolio, DIU Campus Schedule">
+    <meta name="author" content="Raisul Islam Likhon">
+    <meta name="theme-color" content="#060911">
+
+    <!-- Favicon & Touch Icon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/favicon.svg">
+
+    <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/Likhon545466">
+    <meta property="og:site_name" content="Raisul Islam Likhon Portfolio">
+    <meta property="og:title" content="Raisul Islam Likhon | Android, Flutter & Full-Stack Engineer">
+    <meta property="og:description"
+        content="Software engineer crafting next-generation mobile applications and automated data architectures. Lead creator of DIU Campus Schedule.">
+    <meta property="og:image" content="assets/avatar.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Raisul Islam Likhon | Android, Flutter & Full-Stack Engineer">
+    <meta name="twitter:description"
+        content="Software engineer crafting next-generation mobile applications and automated data architectures. Creator of DIU Campus Schedule.">
+    <meta name="twitter:image" content="assets/avatar.jpg">
+
+    <title>Raisul Islam Likhon | Android, Flutter & Full-Stack Engineer</title>
+
+    <!-- Schema.org JSON-LD Structured Data for Search Engines -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Raisul Islam Likhon",
+      "alternateName": "Likhon545466",
+      "jobTitle": "Android & Flutter Software Engineer",
+      "description": "Creator of DIU Campus Schedule, specializing in Android Jetpack Compose, Flutter cross-platform mobile apps, and Python data scraping engines.",
+      "url": "https://github.com/Likhon545466",
+      "sameAs": [
+        "https://github.com/Likhon545466",
+        "https://www.instagram.com/likhsout"
+      ],
+      "knowsAbout": [
+        "Android Development",
+        "Kotlin",
+        "Jetpack Compose",
+        "Flutter",
+        "Dart",
+        "Python",
+        "Web Scraping",
+        "Material Design 3",
+        "Room Database",
+        "GitHub Actions CI/CD"
+      ]
+    }
+    </script>
+
+    <!-- Google Fonts: Outfit (Headings), Inter (Body) & JetBrains Mono (Code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Core Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Accessible Skip to Content Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Ambient Background Lighting & Interactive Canvas Canvas -->
+    <div class="ambient-canvas-wrapper" aria-hidden="true">
+        <div class="bg-glow-orb orb-1"></div>
+        <div class="bg-glow-orb orb-2"></div>
+        <div class="bg-glow-orb orb-3"></div>
+        <div class="bg-grid-mesh"></div>
+    </div>
+
+    <!-- Mouse Dynamic Spotlight -->
+    <div class="cursor-spotlight" id="cursor-spotlight" aria-hidden="true"></div>
+
+    <!-- Floating Glass Header & Navigation -->
+    <header class="header-wrapper" id="main-header">
+        <div class="header-nav">
+            <a href="#hero" class="brand-logo" aria-label="Likhon Portfolio Home">
+                <span class="brand-badge">L</span>
+                <span class="brand-name">Likhon<span class="brand-domain gradient-text">.fellowship</span></span>
+            </a>
+
+            <nav class="nav-center" aria-label="Primary Navigation">
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#hero" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#experience" class="nav-link">Milestones</a></li>
+                    <li><a href="#faq" class="nav-link">Insights</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Command Palette Trigger Button (Ctrl + K) -->
+                <button id="cmd-palette-btn" class="cmd-pill-btn" aria-label="Open Command Palette (Ctrl+K)"
+                    title="Quick Command Palette (Ctrl+K)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <span class="cmd-pill-text">Search</span>
+                    <kbd class="cmd-kbd">⌘K</kbd>
+                </button>
+
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle-btn" class="theme-toggle-btn" title="Switch Theme" aria-label="Toggle Theme">
+                    <span id="theme-icon">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </span>
+                </button>
+
+                <a href="#contact" class="btn btn-primary btn-sm nav-cta-btn">Let's Talk</a>
+
+                <!-- Mobile Hamburger Toggle -->
+                <button id="menu-toggle" class="menu-toggle" aria-label="Open Navigation Menu" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+        <ul class="mobile-nav-list">
+            <li><a href="#hero" class="mobile-nav-link active">Home <span>→</span></a></li>
+            <li><a href="#about" class="mobile-nav-link">About <span>→</span></a></li>
+            <li><a href="#skills" class="mobile-nav-link">Skills <span>→</span></a></li>
+            <li><a href="#projects" class="mobile-nav-link">Projects <span>→</span></a></li>
+            <li><a href="#experience" class="mobile-nav-link">Milestones <span>→</span></a></li>
+            <li><a href="#faq" class="mobile-nav-link">Insights <span>→</span></a></li>
+            <li><a href="#contact" class="mobile-nav-link">Contact <span>→</span></a></li>
+        </ul>
+        <div class="mobile-drawer-footer">
+            <a href="#contact" class="btn btn-primary mobile-drawer-cta">Let's Talk 💬</a>
+        </div>
+    </div>
+
+    <main id="main-content">
+        <!-- 1. Hero Landing Section -->
+        <section class="hero section" id="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-info reveal">
+                        <!-- Live Status Beacon Pill -->
+                        <div class="hero-status-pill">
+                            <span class="status-beacon"></span>
+                            <span>Available for Opportunities • Building DIU Schedule 🚀</span>
+                        </div>
+
+                        <p class="hero-greeting">Hello, I am</p>
+                        <h1 class="hero-title">Raisul Islam <span class="gradient-text">Likhon</span></h1>
+
+                        <div class="hero-typing-wrapper" aria-label="Engineering Roles">
+                            <span>Specialized in </span>
+                            <span id="typing-role" class="gradient-text">Android & Jetpack Compose</span>
+                            <span class="typing-cursor" aria-hidden="true"></span>
+                        </div>
+
+                        <p class="hero-bio">
+                            Software engineer crafting next-generation mobile applications and automated data
+                            architectures.
+                            Lead creator of <strong>DIU Campus Schedule</strong>, building reactive native experiences
+                            with
+                            <strong>Kotlin & Compose</strong>, cross-platform systems with <strong>Flutter</strong>, and
+                            resilient
+                            <strong>Python engines</strong>.
+                        </p>
+
+                        <div class="hero-ctas">
+                            <a href="#projects" class="btn btn-primary">
+                                <span>Explore Projects</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </a>
+                            <button id="hero-resume-btn" class="btn btn-secondary resume-modal-trigger">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                                <span>Resume / CV</span>
+                            </button>
+                            <a href="#contact" class="btn btn-outline">
+                                <span>Get In Touch</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                    </path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <!-- Quick Socials -->
+                        <div class="hero-socials">
+                            <span class="hero-social-label">Connect:</span>
+                            <a href="https://github.com/Likhon545466" target="_blank" rel="noopener noreferrer"
+                                class="social-pill-btn" aria-label="GitHub Profile">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                                    </path>
+                                </svg>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://www.instagram.com/likhsout" target="_blank" rel="noopener noreferrer"
+                                class="social-pill-btn" aria-label="Instagram Profile">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="mailto:raisulislamlikhon12@gmail.com" class="social-pill-btn"
+                                aria-label="Email Address">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                    </path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                                <span>Email</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual: 3D Avatar Halo with Floating Orbital Tech Badges -->
+                    <div class="hero-visual reveal reveal-delay-2">
+                        <div class="avatar-halo-wrapper">
+                            <div class="avatar-conic-glow"></div>
+                            <div class="avatar-frame">
+                                <div class="avatar-inner">
+                                    <picture>
+                                        <source srcset="assets/avatar.webp" type="image/webp">
+                                        <img src="assets/avatar.jpg" alt="Raisul Islam Likhon Avatar" class="avatar-img"
+                                            width="340" height="340" fetchpriority="high" decoding="async">
+                                    </picture>
+                                </div>
+                            </div>
+
+                            <!-- Orbital Floating Badge 1: Kotlin & Compose -->
+                            <div class="orbital-badge orbital-badge-1">
+                                <div class="badge-icon-wrap" style="color: #a855f7;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M24 24H0V0h24L12 12Z" />
+                                    </svg>
+                                </div>
+                                <span>Kotlin & Compose</span>
+                            </div>
+
+                            <!-- Orbital Floating Badge 2: Flutter -->
+                            <div class="orbital-badge orbital-badge-2">
+                                <div class="badge-icon-wrap" style="color: #38bdf8;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M14.314 0 2.3 12 6 15.7 21.684 0h-7.37zM6 15.7 2.3 19.4 6.9 24l3.7-3.7-4.6-4.6zm8.314 0-4.6 4.6 3.7 3.7 8.27-8.3h-7.37z" />
+                                    </svg>
+                                </div>
+                                <span>Flutter & Dart</span>
+                            </div>
+
+                            <!-- Orbital Floating Badge 3: Python Automation -->
+                            <div class="orbital-badge orbital-badge-3">
+                                <div class="badge-icon-wrap" style="color: #eab308;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M11.91 0c-3.15 0-5.7 2.55-5.7 5.7v2.3h5.7v1.1H4.55C2.05 9.1 0 11.15 0 13.65s2.05 4.55 4.55 4.55h1.7v-2.3c0-3.15 2.55-5.7 5.7-5.7h2.8V9.1h-2.84zm0 2.3a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z" />
+                                    </svg>
+                                </div>
+                                <span>Python Engine</span>
+                            </div>
+
+                            <!-- Orbital Floating Badge 4: Android Material 3 -->
+                            <div class="orbital-badge orbital-badge-4">
+                                <div class="badge-icon-wrap" style="color: #10b981;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                    </svg>
+                                </div>
+                                <span>Android Material 3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Infinite Tech Marquee Strip -->
+        <section class="tech-marquee-section" aria-label="Technology Stack Strip">
+            <div class="marquee-mask">
+                <div class="marquee-track">
+                    <!-- Repeated twice for continuous loop -->
+                    <div class="marquee-item"><span style="color:#a855f7;">◆</span> Kotlin</div>
+                    <div class="marquee-item"><span style="color:#6366f1;">❖</span> Jetpack Compose</div>
+                    <div class="marquee-item"><span style="color:#0284c7;">⚡</span> Flutter & Dart</div>
+                    <div class="marquee-item"><span style="color:#10b981;">▲</span> Android SDK</div>
+                    <div class="marquee-item"><span style="color:#f59e0b;">★</span> Python 3</div>
+                    <div class="marquee-item"><span style="color:#ec4899;">●</span> Beautiful Soup & Scrapy</div>
+                    <div class="marquee-item"><span style="color:#38bdf8;">◈</span> TypeScript & JS</div>
+                    <div class="marquee-item"><span style="color:#f97316;">■</span> Git & GitHub Actions</div>
+                    <div class="marquee-item"><span style="color:#8b5cf6;">☁</span> Firebase & Cloud</div>
+                    <div class="marquee-item"><span style="color:#06b6d4;">☵</span> SQLite & Room DB</div>
+                    <div class="marquee-item"><span style="color:#10b981;">✦</span> Clean Architecture</div>
+                    <div class="marquee-item"><span style="color:#e11d48;">⚙</span> CI/CD Automated Pipelines</div>
+
+                    <!-- Clone for smooth infinite scroll -->
+                    <div class="marquee-item"><span style="color:#a855f7;">◆</span> Kotlin</div>
+                    <div class="marquee-item"><span style="color:#6366f1;">❖</span> Jetpack Compose</div>
+                    <div class="marquee-item"><span style="color:#0284c7;">⚡</span> Flutter & Dart</div>
+                    <div class="marquee-item"><span style="color:#10b981;">▲</span> Android SDK</div>
+                    <div class="marquee-item"><span style="color:#f59e0b;">★</span> Python 3</div>
+                    <div class="marquee-item"><span style="color:#ec4899;">●</span> Beautiful Soup & Scrapy</div>
+                    <div class="marquee-item"><span style="color:#38bdf8;">◈</span> TypeScript & JS</div>
+                    <div class="marquee-item"><span style="color:#f97316;">■</span> Git & GitHub Actions</div>
+                    <div class="marquee-item"><span style="color:#8b5cf6;">☁</span> Firebase & Cloud</div>
+                    <div class="marquee-item"><span style="color:#06b6d4;">☵</span> SQLite & Room DB</div>
+                    <div class="marquee-item"><span style="color:#10b981;">✦</span> Clean Architecture</div>
+                    <div class="marquee-item"><span style="color:#e11d48;">⚙</span> CI/CD Automated Pipelines</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Bento-Grid "About Me" Section -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">About Me</span>
+                    <h2 class="section-title">Architecting Software with <span class="gradient-text">Precision &
+                            Vision</span></h2>
+                    <p class="section-subtitle">Bridging robust mobile native performance, cross-platform agility, and
+                        intelligent backend automation.</p>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- Bento Item 1: Bio Story -->
+                    <div class="glass-card spotlight-card bento-item bento-bio reveal">
+                        <h3 class="bento-title">
+                            <span>Engineering for Everyday Impact</span>
+                            <span class="gradient-text">✨</span>
+                        </h3>
+                        <p class="bento-desc">
+                            I am a software engineer driven by building apps people rely on daily. My core domain is
+                            <strong>modern Android native engineering</strong> with Kotlin & Jetpack Compose, paired
+                            with
+                            <strong>cross-platform mobile mastery</strong> using Flutter.
+                        </p>
+                        <p class="bento-desc">
+                            From engineering the university-wide <strong>DIU Campus Schedule</strong> system to crafting
+                            privacy-preserving
+                            browsers and personal finance tools, I emphasize fluid 60fps animations, rock-solid state
+                            management,
+                            and clean testable architecture.
+                        </p>
+                        <button class="copy-contact-btn" id="bio-copy-email"
+                            data-clipboard="raisulislamlikhon12@gmail.com">
+                            <span>raisulislamlikhon12@gmail.com</span>
+                            <span class="contact-copy-pill">Click to Copy</span>
+                        </button>
+                    </div>
+
+                    <!-- Bento Item 2: Interactive Code Terminal Mockup -->
+                    <div class="glass-card bento-item bento-terminal reveal reveal-delay-1">
+                        <div class="terminal-window" id="interactive-terminal">
+                            <div class="terminal-header">
+                                <div class="terminal-dots-wrap">
+                                    <span class="terminal-dot dot-red"></span>
+                                    <span class="terminal-dot dot-yellow"></span>
+                                    <span class="terminal-dot dot-green"></span>
+                                </div>
+                                
+                                <div class="terminal-tabs" role="tablist">
+                                    <button class="terminal-tab-btn active" data-tab="kotlin" role="tab">ScheduleParser.kt</button>
+                                    <button class="terminal-tab-btn" data-tab="python" role="tab">routine_scraper.py</button>
+                                    <button class="terminal-tab-btn" data-tab="json" role="tab">campus_schema.json</button>
+                                </div>
+
+                                <div class="terminal-actions">
+                                    <button id="terminal-run-btn" class="terminal-action-btn" title="Run Code Simulation">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                        </svg>
+                                        <span>Run</span>
+                                    </button>
+                                    <button id="terminal-copy-btn" class="terminal-action-btn" title="Copy Code Snippet">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                        </svg>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="terminal-body">
+                                <pre><code id="terminal-code-display"><span class="code-comment">// DIU Campus Schedule Engine</span>
+<span class="code-keyword">data class</span> <span class="code-fn">RoutineSlot</span>(
+    <span class="code-prop">val</span> courseCode: <span class="code-string">String</span>,
+    <span class="code-prop">val</span> room: <span class="code-string">String</span>,
+    <span class="code-prop">val</span> startTime: <span class="code-string">String</span>,
+    <span class="code-prop">val</span> facultyInitials: <span class="code-string">String</span>
+)
+
+<span class="code-keyword">suspend fun</span> <span class="code-fn">syncClassRoutine</span>(): <span class="code-fn">Result</span>&lt;<span class="code-string">Schedule</span>&gt; {
+    <span class="code-prop">val</span> data = scraperEngine.<span class="code-fn">fetchLiveGrid</span>()
+    <span class="code-keyword">return</span> <span class="code-fn">Result</span>.<span class="code-fn">success</span>(data.<span class="code-fn">optimize</span>())
+}</code></pre>
+                                
+                                <div id="terminal-console-output" class="terminal-console-output" style="display: none;">
+                                    <div class="terminal-log-line">⚡ <span style="color:#a5b4fc;">[Compiler]</span> Building ScheduleParser.kt...</div>
+                                    <div class="terminal-log-line">✔ <span style="color:#34d399;">[ParserEngine]</span> HTML grid connected & parsed (24 slots)</div>
+                                    <div class="terminal-log-line">🚀 <span style="color:#38bdf8;">[Room DB]</span> Local cache synchronized in 14.2ms. Zero conflicts!</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bento Item 3: Live Stats Row -->
+                    <div class="glass-card spotlight-card bento-item bento-stats reveal">
+                        <div class="stat-box">
+                            <div class="stat-val gradient-text" id="stat-github-repos" data-target="6" data-suffix="+">
+                                6+</div>
+                            <div class="stat-lbl">Public Repositories</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-val gradient-text" data-target="4" data-suffix="+">4+</div>
+                            <div class="stat-lbl">Core Tech Stacks</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-val gradient-text" data-target="100" data-suffix="%">100%</div>
+                            <div class="stat-lbl">Open-Source Code</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-val gradient-text" data-target="24" data-suffix="/7">24/7</div>
+                            <div class="stat-lbl">CI/CD Automated Builds</div>
+                        </div>
+                    </div>
+
+                    <!-- Bento Item 4: 4 Specialized Focuses -->
+                    <div class="glass-card spotlight-card bento-item bento-focus reveal reveal-delay-1">
+                        <h3 class="bento-title">Core Engineering Capabilities</h3>
+                        <div class="focus-cards-grid">
+                            <div class="focus-card">
+                                <div class="focus-icon-wrap">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="focus-name">Native Android (M3)</h4>
+                                    <p class="focus-desc">Modern declarative UI with Jetpack Compose, Kotlin coroutines,
+                                        Room, and Material You.</p>
+                                </div>
+                            </div>
+
+                            <div class="focus-card">
+                                <div class="focus-icon-wrap">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                        <polyline points="2 17 12 22 22 17"></polyline>
+                                        <polyline points="2 12 12 17 22 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="focus-name">Flutter & Dart</h4>
+                                    <p class="focus-desc">Fast, expressive cross-platform mobile apps with responsive
+                                        layouts and clean architecture.</p>
+                                </div>
+                            </div>
+
+                            <div class="focus-card">
+                                <div class="focus-icon-wrap">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76">
+                                        </polygon>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="focus-name">Automation & Scraping</h4>
+                                    <p class="focus-desc">Resilient Python crawlers, timetable parsing engines, and
+                                        automated daily workflows.</p>
+                                </div>
+                            </div>
+
+                            <div class="focus-card">
+                                <div class="focus-icon-wrap">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="focus-name">CI/CD & DevOps</h4>
+                                    <p class="focus-desc">GitHub Actions matrix pipelines, auto-build release
+                                        automation, and reproducible deployments.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bento Item 5: Location & Availability -->
+                    <div class="glass-card spotlight-card bento-item bento-location reveal reveal-delay-2">
+                        <div class="location-visual-card">
+                            <div>
+                                <h3 class="bento-title">Location & Hub</h3>
+                                <div class="location-map-graphic">
+                                    <div class="location-radar-pulse"></div>
+                                </div>
+                                <p style="font-weight: 600; margin-bottom: 0.3rem;">Dhaka, Bangladesh</p>
+                                <p class="bento-desc" style="margin-bottom: 1.25rem;">
+                                    UTC+6 Timezone • Open to Worldwide Remote Collaboration, Hybrid Roles & Open-Source
+                                    Projects.
+                                </p>
+                            </div>
+                            <a href="#contact" class="btn btn-secondary btn-sm" style="width: 100%;">
+                                <span>Check Availability</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Skills Section with Authentic Icons & Progress Indicators -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Tech Stack</span>
+                    <h2 class="section-title">Skills & <span class="gradient-text">Technologies</span></h2>
+                    <p class="section-subtitle">A curated toolbox for building robust mobile applications, backend
+                        utilities, and automated pipelines.</p>
+                </div>
+
+                <!-- Category Tabs -->
+                <div class="skills-nav-tabs reveal" role="tablist">
+                    <button class="skill-tab-btn active" data-skill-tab="all">All Skills</button>
+                    <button class="skill-tab-btn" data-skill-tab="mobile">Mobile & Architecture</button>
+                    <button class="skill-tab-btn" data-skill-tab="languages">Languages & Automation</button>
+                    <button class="skill-tab-btn" data-skill-tab="tools">DevOps & Cloud</button>
+                </div>
+
+                <div class="skills-grid-wrapper" id="skills-container">
+                    <!-- Skill 1: Kotlin -->
+                    <div class="glass-card spotlight-card skill-card-modern reveal" data-category="mobile">
+                        <div class="skill-header-row">
+                            <div class="skill-brand-icon" style="color: #a855f7;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M24 24H0V0h24L12 12Z" />
+                                </svg>
+                            </div>
+                            <div class="skill-meta">
+                                <div class="skill-name-text">Kotlin</div>
+                                <div class="skill-sub-tag">Primary Android Language</div>
+                            </div>
+                            <div class="skill-percentage-text">92%</div>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 92%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 2: Jetpack Compose -->
+                    <div class="glass-card spotlight-card skill-card-modern reveal reveal-delay-1"
+                        data-category="mobile">
+                        <div class="skill-header-row">
+                            <div class="skill-brand-icon" style="color: #6366f1;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                                </svg>
+                            </div>
+                            <div class="skill-meta">
+                                <div class="skill-name-text">Jetpack Compose</div>
+                                <div class="skill-sub-tag">Declarative Android UI</div>
+                            </div>
+                            <div class="skill-percentage-text">90%</div>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 90%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 3: Flutter -->
+                    <div class="glass-card spotlight-card skill-card-modern reveal reveal-delay-2"
+                        data-category="mobile">
+                        <div class="skill-header-row">
+                            <div class="skill-brand-icon" style="color: #38bdf8;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M14.314 0 2.3 12 6 15.7 21.684 0h-7.37zM6 15.7 2.3 19.4 6.9 24l3.7-3.7-4.6-4.6zm8.314 0-4.6 4.6 3.7 3.7 8.27-8.3h-7.37z" />
+                                </svg>
+                            </div>
+                            <div class="skill-meta">
+                                <div class="skill-name-text">Flutter</div>
+                                <div class="skill-sub-tag">Cross-Platform Mobile</div>
+                            </div>
+                            <div class="skill-percentage-text">88%</div>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 88%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 4: Dart -->
+                    <div class="glass-card spotlight-card skill-card-modern reveal reveal-delay-3"
+                        data-category="mobile">
+                        <div class="skill-header-row">
+                            <div class="skill-brand-icon" style="color: #0284c7;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M4.1 4.1 0 12l4.1 7.9L12 24l7.9-4.1L24 12 19.9 4.1 12 0 4.1 4.1z" />
+                                </svg>
+                            </div>
+                            <div class="skill-meta">
+                                <div class="skill-name-text">Dart</div>
+                                <div class="skill-sub-tag">Object-Oriented Language</div>
+                            </div>
+                            <div class="skill-percentage-text">86%</div>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 86%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 5: Android SDK & Material 3 -->
+                    <div class="glass-card spotlight-card skill-card-modern reveal" data-category="mobile">
+                        <div class="skill-header-row">
+                            <div class="skill-brand-icon" style="color: #10b981;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                </svg>
+                            </div>
+                            <div class="skill-meta">
+                                <div class="skill-name-text">Android SDK & M3</div>
+                                <div class="skill-sub-tag">Material You Design</div>
+                            </div>
+                            <div class="skill-percentage-text">90%</div>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 90%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 6: Python -->
+                    <div class="glass-card spotlight-card skill-card-modern reveal reveal-delay-1"
+                        data-category="languages">
+                        <div class="skill-header-row">
+                            <div class="skill-brand-icon" style="color: #eab308;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M11.91 0c-3.15 0-5.7 2.55-5.7 5.7v2.3h5.7v1.1H4.55C2.05 9.1 0 11.15 0 13.65s2.05 4.55 4.55 4.55h1.7v-2.3c0-3.15 2.55-5.7 5.7-5.7h2.8V9.1h-2.84zm0 2.3a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z" />
+                                </svg>
+                            </div>
+                            <div class="skill-meta">
+                                <div class="skill-name-text">Python 3</div>
+                                <div class="skill-sub-tag">Automation & Scraping</div>
+                            </div>
+                            <div class="skill-percentage-text">88%</div>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 88%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 7: Web Scraping & BeautifulSoup -->
+                    <div class="glass-card spotlight-card skill-card-modern reveal reveal-delay-2"
+                        data-category="languages">
+                        <div class="skill-header-row">
+                            <div class="skill-brand-icon" style="color: #ec4899;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                                    <path
+                                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="skill-meta">
+                                <div class="skill-name-text">Web Scraping</div>
+                                <div class="skill-sub-tag">Data Extraction & Parsing</div>
+                            </div>
+                            <div class="skill-percentage-text">92%</div>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 92%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 8: JavaScript / Modern Web -->
+                    <div class="glass-card spotlight-card skill-card-modern reveal reveal-delay-3"
+                        data-category="languages">
+                        <div class="skill-header-row">
+                            <div class="skill-brand-icon" style="color: #facc15;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.017-.892-1.758-2.18-2.279l-.582-.239c-.582-.239-.814-.523-.814-.901 0-.465.349-.814.93-.814.582 0 .93.262 1.163.727l1.745-1.076c-.524-1.018-1.425-1.628-2.908-1.628-1.774 0-2.937 1.105-2.937 2.763 0 1.541.901 2.384 2.384 2.995l.582.239c.698.291.989.611.989 1.076 0 .524-.465.93-1.163.93-.843 0-1.338-.465-1.628-1.192l-1.803 1.047c.524 1.25 1.57 2.036 3.432 2.036 2.006 0 3.227-1.105 3.227-2.827zM12 18.043v-5.961h-2.152v6.078c0 1.919.989 2.763 2.734 2.763.582 0 1.192-.116 1.57-.32l-.436-1.629c-.233.116-.524.175-.814.175-.582 0-.892-.291-.892-.93z" />
+                                </svg>
+                            </div>
+                            <div class="skill-meta">
+                                <div class="skill-name-text">JavaScript & HTML5</div>
+                                <div class="skill-sub-tag">Frontend & DOM APIs</div>
+                            </div>
+                            <div class="skill-percentage-text">86%</div>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 86%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 9: GitHub Actions CI/CD -->
+                    <div class="glass-card spotlight-card skill-card-modern reveal" data-category="tools">
+                        <div class="skill-header-row">
+                            <div class="skill-brand-icon" style="color: #6366f1;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                                </svg>
+                            </div>
+                            <div class="skill-meta">
+                                <div class="skill-name-text">GitHub Actions CI/CD</div>
+                                <div class="skill-sub-tag">Scheduled Automated Builds</div>
+                            </div>
+                            <div class="skill-percentage-text">92%</div>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 92%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 10: SQLite & Room DB -->
+                    <div class="glass-card spotlight-card skill-card-modern reveal reveal-delay-1"
+                        data-category="tools">
+                        <div class="skill-header-row">
+                            <div class="skill-brand-icon" style="color: #06b6d4;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                </svg>
+                            </div>
+                            <div class="skill-meta">
+                                <div class="skill-name-text">SQLite & Room DB</div>
+                                <div class="skill-sub-tag">Local Caching & ORM</div>
+                            </div>
+                            <div class="skill-percentage-text">88%</div>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 88%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 11: Firebase & Cloud Services -->
+                    <div class="glass-card spotlight-card skill-card-modern reveal reveal-delay-2"
+                        data-category="tools">
+                        <div class="skill-header-row">
+                            <div class="skill-brand-icon" style="color: #f59e0b;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M3.89 15.672 6.255.99a.957.957 0 0 1 1.777-.282l3.414 6.425zm16.793 4.29-2.13-13.25a.958.958 0 0 0-1.636-.516l-13.5 13.766 8.788 4.96a1.92 1.92 0 0 0 1.874 0l6.604-4.96z" />
+                                </svg>
+                            </div>
+                            <div class="skill-meta">
+                                <div class="skill-name-text">Firebase & Auth</div>
+                                <div class="skill-sub-tag">Cloud Firestore & BaaS</div>
+                            </div>
+                            <div class="skill-percentage-text">84%</div>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 84%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 12: Git Version Control & Linux -->
+                    <div class="glass-card spotlight-card skill-card-modern reveal reveal-delay-3"
+                        data-category="tools">
+                        <div class="skill-header-row">
+                            <div class="skill-brand-icon" style="color: #f97316;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="4 17 10 11 4 5"></polyline>
+                                    <line x1="12" y1="19" x2="20" y2="19"></line>
+                                </svg>
+                            </div>
+                            <div class="skill-meta">
+                                <div class="skill-name-text">Git & Linux CLI</div>
+                                <div class="skill-sub-tag">Shell & Terminal Mastery</div>
+                            </div>
+                            <div class="skill-percentage-text">90%</div>
+                        </div>
+                        <div class="skill-progress-track">
+                            <div class="skill-progress-bar" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. GitHub Repositories & Flagship Showcase -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Featured Works</span>
+                    <h2 class="section-title">Open-Source <span class="gradient-text">Showcase</span></h2>
+                    <p class="section-subtitle">Real software projects, mobile applications, and automation systems
+                        published on GitHub.</p>
+                </div>
+
+                <!-- GitHub Profile Bar & Live Search -->
+                <div class="github-meta-bar reveal">
+                    <a href="https://github.com/Likhon545466" target="_blank" rel="noopener noreferrer"
+                        class="github-profile-pill">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                        </svg>
+                        <span>github.com/Likhon545466</span>
+                    </a>
+
+                    <div class="github-search-input-wrap">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="repo-search-input" class="github-search-input"
+                            placeholder="Filter repos by keyword, stack, or feature..."
+                            aria-label="Search repositories">
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="projects-filter-nav reveal" role="tablist">
+                    <button class="filter-pill-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-pill-btn" data-filter="android">Android & Compose</button>
+                    <button class="filter-pill-btn" data-filter="flutter">Flutter & Mobile</button>
+                    <button class="filter-pill-btn" data-filter="python">Python & Automation</button>
+                    <button class="filter-pill-btn" data-filter="web">Web & Utilities</button>
+                </div>
+
+                <!-- Flagship Spotlight: DIU Campus Schedule -->
+                <div class="flagship-card spotlight-card reveal" data-category="android flutter python">
+                    <div class="flagship-content">
+                        <div class="flagship-badge">
+                            <span>🎓</span>
+                            <span>Flagship Campus Ecosystem</span>
+                        </div>
+                        <h3 class="flagship-title">DIU Campus Schedule</h3>
+                        <p class="flagship-desc">
+                            A comprehensive smart academic timetable and campus routines management suite built for
+                            Daffodil
+                            International University students and faculty. Integrates a high-speed Python routine
+                            extraction
+                            parser with native mobile apps to deliver instant offline routine views, real-time room
+                            availability,
+                            and exam timetables.
+                        </p>
+
+                        <div class="flagship-features">
+                            <div class="flagship-feature-item">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                                <span>Real-time Class & Room Slots</span>
+                            </div>
+                            <div class="flagship-feature-item">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                                <span>Faculty Consultation Hours</span>
+                            </div>
+                            <div class="flagship-feature-item">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                                <span>Instant Offline Caching Engine</span>
+                            </div>
+                            <div class="flagship-feature-item">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                                <span>Automated Web Routine Scraper</span>
+                            </div>
+                        </div>
+
+                        <div class="flagship-actions">
+                            <a href="https://github.com/Likhon545466/DIU_Routine_Scrapper" target="_blank"
+                                rel="noopener noreferrer" class="btn btn-primary">
+                                <span>View Scraper Engine</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </a>
+                            <button class="btn btn-secondary quick-view-trigger" data-project-id="diu-schedule">
+                                <span>Quick View Details</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive App Screen Mockup & Live Routine Playground -->
+                    <div class="flagship-mockup-wrap">
+                        <div class="app-screen-frame">
+                            <div class="app-screen-topbar">
+                                <span style="font-weight: 700; font-size: 0.85rem; color: #fff;">DIU Routine • CSE Batch</span>
+                                <button id="routine-sync-trigger" class="routine-sync-pill" title="Trigger Routine Sync">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="sync-icon">
+                                        <polyline points="23 4 23 10 17 10"></polyline>
+                                        <polyline points="1 20 1 14 7 14"></polyline>
+                                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                                    </svg>
+                                    <span id="sync-status-text">Live Sync</span>
+                                </button>
+                            </div>
+
+                            <div class="app-screen-content">
+                                <!-- Weekday Selector -->
+                                <div class="routine-days-strip" role="tablist" aria-label="Routine Day Tabs">
+                                    <button class="routine-day-btn active" data-day="sun">Sun</button>
+                                    <button class="routine-day-btn" data-day="mon">Mon</button>
+                                    <button class="routine-day-btn" data-day="tue">Tue</button>
+                                    <button class="routine-day-btn" data-day="wed">Wed</button>
+                                    <button class="routine-day-btn" data-day="thu">Thu</button>
+                                </div>
+
+                                <!-- Live Filter Input -->
+                                <div class="routine-filter-row">
+                                    <input type="text" id="routine-quick-filter" class="routine-quick-filter" 
+                                           placeholder="Quick search course, teacher or room..." 
+                                           aria-label="Filter schedule items">
+                                </div>
+
+                                <!-- Dynamic Schedule Slots Container -->
+                                <div class="routine-slots-container" id="routine-slots-container">
+                                    <div class="schedule-card-item">
+                                        <div class="schedule-time-row">
+                                            <span>08:30 AM — 10:00 AM</span>
+                                            <span>Room 602-AB</span>
+                                        </div>
+                                        <div class="schedule-course-title">CSE 323: Operating Systems</div>
+                                        <div class="schedule-meta-row">
+                                            <span>Section: 60_B</span>
+                                            <span>•</span>
+                                            <span>Teacher: MSR</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="schedule-card-item" style="border-left-color: #06b6d4;">
+                                        <div class="schedule-time-row" style="color: #38bdf8;">
+                                            <span>10:00 AM — 11:30 AM</span>
+                                            <span>Room 605-Lab</span>
+                                        </div>
+                                        <div class="schedule-course-title">CSE 324: OS Lab & Shell Scripts</div>
+                                        <div class="schedule-meta-row">
+                                            <span>Section: 60_B</span>
+                                            <span>•</span>
+                                            <span>Teacher: AAH</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="schedule-card-item" style="border-left-color: #a855f7;">
+                                        <div class="schedule-time-row" style="color: #c084fc;">
+                                            <span>01:00 PM — 02:30 PM</span>
+                                            <span>Room 401-Main</span>
+                                        </div>
+                                        <div class="schedule-course-title">CSE 321: Software Engineering</div>
+                                        <div class="schedule-meta-row">
+                                            <span>Section: 60_B</span>
+                                            <span>•</span>
+                                            <span>Teacher: MRI</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 Spotlight Project Cards Grid -->
+                <div class="projects-grid" id="repos-container">
+                    <!-- Project 1: lightweight_browser -->
+                    <div class="project-card spotlight-card reveal" data-category="android">
+                        <div class="project-preview-box">
+                            <svg class="project-preview-svg" viewBox="0 0 400 210" fill="none">
+                                <rect width="400" height="210" fill="#0b1329" />
+                                <circle cx="200" cy="105" r="70" fill="url(#p-lb-glow)" opacity="0.3" />
+                                <!-- Mini Browser Frame -->
+                                <rect x="60" y="30" width="280" height="150" rx="12" fill="#131e38"
+                                    stroke="rgba(99,102,241,0.3)" stroke-width="1.5" />
+                                <rect x="80" y="48" width="180" height="16" rx="8" fill="#1e293b" />
+                                <circle cx="290" cy="56" r="6" fill="#10b981" />
+                                <rect x="80" y="80" width="140" height="12" rx="4" fill="#6366f1" opacity="0.8" />
+                                <rect x="80" y="104" width="240" height="8" rx="4" fill="#334155" />
+                                <rect x="80" y="122" width="200" height="8" rx="4" fill="#334155" />
+                                <rect x="80" y="140" width="160" height="8" rx="4" fill="#334155" />
+                                <defs>
+                                    <radialGradient id="p-lb-glow" cx="0.5" cy="0.5" r="0.5">
+                                        <stop stop-color="#6366f1" />
+                                        <stop offset="1" stop-color="#06b6d4" stop-opacity="0" />
+                                    </radialGradient>
+                                </defs>
+                            </svg>
+                            <div class="project-preview-overlay">
+                                <button class="btn btn-sm btn-primary quick-view-trigger"
+                                    data-project-id="browser">Quick View</button>
+                                <a href="https://github.com/Likhon545466/lightweight_browser" target="_blank"
+                                    rel="noopener noreferrer" class="btn-icon" aria-label="GitHub Repository">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="tag-pill">Kotlin</span>
+                                <span class="tag-pill">Jetpack Compose</span>
+                                <span class="tag-pill">Privacy First</span>
+                            </div>
+                            <h4 class="project-title">
+                                <span>lightweight_browser</span>
+                                <span class="tag-pill" style="color: #f59e0b;">⭐ 1</span>
+                            </h4>
+                            <p class="project-desc">
+                                High-speed, privacy-first Android browser built with Jetpack Compose & Material You
+                                (M3), featuring tracker isolation and lightweight footprint.
+                            </p>
+                            <div class="project-card-footer">
+                                <div class="project-lang-pill">
+                                    <span class="lang-indicator-dot" style="background: #a855f7;"></span>
+                                    <span>Kotlin</span>
+                                </div>
+                                <div class="project-links-group">
+                                    <button class="quick-view-btn quick-view-trigger"
+                                        data-project-id="browser">Details</button>
+                                    <a href="https://github.com/Likhon545466/lightweight_browser" target="_blank"
+                                        rel="noopener noreferrer" class="btn-icon" style="width:34px;height:34px;"
+                                        title="View Source">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                                            <polyline points="7 7 17 7 17 17"></polyline>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: cashbook -->
+                    <div class="project-card spotlight-card reveal reveal-delay-1" data-category="flutter">
+                        <div class="project-preview-box">
+                            <svg class="project-preview-svg" viewBox="0 0 400 210" fill="none">
+                                <rect width="400" height="210" fill="#0a1924" />
+                                <circle cx="200" cy="105" r="70" fill="url(#p-cb-glow)" opacity="0.3" />
+                                <!-- Mini App Card -->
+                                <rect x="70" y="35" width="260" height="140" rx="14" fill="#0f293b"
+                                    stroke="rgba(6,182,212,0.3)" stroke-width="1.5" />
+                                <rect x="95" y="55" width="100" height="10" rx="4" fill="#38bdf8" />
+                                <rect x="95" y="75" width="130" height="22" rx="4" fill="#ffffff" opacity="0.9" />
+                                <rect x="95" y="115" width="60" height="24" rx="6" fill="#10b981" opacity="0.8" />
+                                <rect x="165" y="115" width="60" height="24" rx="6" fill="#ef4444" opacity="0.8" />
+                                <defs>
+                                    <radialGradient id="p-cb-glow" cx="0.5" cy="0.5" r="0.5">
+                                        <stop stop-color="#06b6d4" />
+                                        <stop offset="1" stop-color="#10b981" stop-opacity="0" />
+                                    </radialGradient>
+                                </defs>
+                            </svg>
+                            <div class="project-preview-overlay">
+                                <button class="btn btn-sm btn-primary quick-view-trigger"
+                                    data-project-id="cashbook">Quick View</button>
+                                <a href="https://github.com/Likhon545466/cashbook" target="_blank"
+                                    rel="noopener noreferrer" class="btn-icon" aria-label="GitHub Repository">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="tag-pill">Flutter</span>
+                                <span class="tag-pill">Dart</span>
+                                <span class="tag-pill">Finance</span>
+                            </div>
+                            <h4 class="project-title">
+                                <span>cashbook</span>
+                                <span class="tag-pill" style="color: #38bdf8;">📱 Mobile</span>
+                            </h4>
+                            <p class="project-desc">
+                                Personal finance management and expense tracking mobile application built with Flutter &
+                                Dart for logging and managing daily budgets.
+                            </p>
+                            <div class="project-card-footer">
+                                <div class="project-lang-pill">
+                                    <span class="lang-indicator-dot" style="background: #00B4AB;"></span>
+                                    <span>Dart</span>
+                                </div>
+                                <div class="project-links-group">
+                                    <button class="quick-view-btn quick-view-trigger"
+                                        data-project-id="cashbook">Details</button>
+                                    <a href="https://github.com/Likhon545466/cashbook" target="_blank"
+                                        rel="noopener noreferrer" class="btn-icon" style="width:34px;height:34px;"
+                                        title="View Source">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                                            <polyline points="7 7 17 7 17 17"></polyline>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: watcher -->
+                    <div class="project-card spotlight-card reveal reveal-delay-2" data-category="flutter">
+                        <div class="project-preview-box">
+                            <svg class="project-preview-svg" viewBox="0 0 400 210" fill="none">
+                                <rect width="400" height="210" fill="#180d28" />
+                                <circle cx="200" cy="105" r="70" fill="url(#p-wat-glow)" opacity="0.35" />
+                                <rect x="70" y="35" width="260" height="140" rx="14" fill="#26153d"
+                                    stroke="rgba(236,72,153,0.3)" stroke-width="1.5" />
+                                <circle cx="105" cy="65" r="14" fill="#ec4899" />
+                                <rect x="130" y="58" width="120" height="12" rx="4" fill="#ffffff" opacity="0.8" />
+                                <circle cx="120" cy="120" r="22" fill="#8b5cf6" opacity="0.6" />
+                                <circle cx="175" cy="120" r="22" fill="#ec4899" opacity="0.6" />
+                                <circle cx="230" cy="120" r="22" fill="#06b6d4" opacity="0.6" />
+                                <defs>
+                                    <radialGradient id="p-wat-glow" cx="0.5" cy="0.5" r="0.5">
+                                        <stop stop-color="#ec4899" />
+                                        <stop offset="1" stop-color="#8b5cf6" stop-opacity="0" />
+                                    </radialGradient>
+                                </defs>
+                            </svg>
+                            <div class="project-preview-overlay">
+                                <button class="btn btn-sm btn-primary quick-view-trigger"
+                                    data-project-id="watcher">Quick View</button>
+                                <a href="https://github.com/Likhon545466/watcher" target="_blank"
+                                    rel="noopener noreferrer" class="btn-icon" aria-label="GitHub Repository">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="tag-pill">Flutter</span>
+                                <span class="tag-pill">Entertainment</span>
+                                <span class="tag-pill">Catalog</span>
+                            </div>
+                            <h4 class="project-title">
+                                <span>watcher</span>
+                                <span class="tag-pill" style="color: #f59e0b;">⭐ 1</span>
+                            </h4>
+                            <p class="project-desc">
+                                Personal movie and series tracker built with Flutter for organizing watchlists, personal
+                                reviews, ratings, and media catalogs.
+                            </p>
+                            <div class="project-card-footer">
+                                <div class="project-lang-pill">
+                                    <span class="lang-indicator-dot" style="background: #00B4AB;"></span>
+                                    <span>Dart</span>
+                                </div>
+                                <div class="project-links-group">
+                                    <button class="quick-view-btn quick-view-trigger"
+                                        data-project-id="watcher">Details</button>
+                                    <a href="https://github.com/Likhon545466/watcher" target="_blank"
+                                        rel="noopener noreferrer" class="btn-icon" style="width:34px;height:34px;"
+                                        title="View Source">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                                            <polyline points="7 7 17 7 17 17"></polyline>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Meterial-Finder -->
+                    <div class="project-card spotlight-card reveal" data-category="web">
+                        <div class="project-preview-box">
+                            <svg class="project-preview-svg" viewBox="0 0 400 210" fill="none">
+                                <rect width="400" height="210" fill="#0d1b2a" />
+                                <circle cx="200" cy="105" r="70" fill="url(#p-mf-glow)" opacity="0.3" />
+                                <rect x="70" y="35" width="260" height="140" rx="14" fill="#1b263b"
+                                    stroke="rgba(227,76,38,0.3)" stroke-width="1.5" />
+                                <rect x="95" y="55" width="110" height="12" rx="4" fill="#e34c26" />
+                                <rect x="95" y="85" width="70" height="22" rx="4" fill="#6366f1" opacity="0.8" />
+                                <rect x="175" y="85" width="70" height="22" rx="4" fill="#06b6d4" opacity="0.8" />
+                                <rect x="95" y="120" width="180" height="8" rx="4" fill="#475569" />
+                                <defs>
+                                    <radialGradient id="p-mf-glow" cx="0.5" cy="0.5" r="0.5">
+                                        <stop stop-color="#e34c26" />
+                                        <stop offset="1" stop-color="#f1e05a" stop-opacity="0" />
+                                    </radialGradient>
+                                </defs>
+                            </svg>
+                            <div class="project-preview-overlay">
+                                <button class="btn btn-sm btn-primary quick-view-trigger"
+                                    data-project-id="meterial-finder">Quick View</button>
+                                <a href="https://meterial-finder.vercel.app" target="_blank" rel="noopener noreferrer"
+                                    class="btn-icon" aria-label="Live Demo">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="tag-pill">JavaScript</span>
+                                <span class="tag-pill">Vercel</span>
+                                <span class="tag-pill">UI Resources</span>
+                            </div>
+                            <h4 class="project-title">
+                                <span>Meterial-Finder</span>
+                                <span class="tag-pill" style="color: #10b981;">🌐 Live App</span>
+                            </h4>
+                            <p class="project-desc">
+                                Web application deployed on Vercel for fast UI resource discovery, material styling
+                                tokens, and design references.
+                            </p>
+                            <div class="project-card-footer">
+                                <div class="project-lang-pill">
+                                    <span class="lang-indicator-dot" style="background: #e34c26;"></span>
+                                    <span>HTML / Web</span>
+                                </div>
+                                <div class="project-links-group">
+                                    <button class="quick-view-btn quick-view-trigger"
+                                        data-project-id="meterial-finder">Details</button>
+                                    <a href="https://meterial-finder.vercel.app" target="_blank"
+                                        rel="noopener noreferrer" class="btn-icon" style="width:34px;height:34px;"
+                                        title="Live Vercel">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                            <polyline points="15 3 21 3 21 9"></polyline>
+                                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5: DIU_Routine_Scrapper -->
+                    <div class="project-card spotlight-card reveal reveal-delay-1" data-category="python">
+                        <div class="project-preview-box">
+                            <svg class="project-preview-svg" viewBox="0 0 400 210" fill="none">
+                                <rect width="400" height="210" fill="#0c1a14" />
+                                <circle cx="200" cy="105" r="70" fill="url(#p-drs-glow)" opacity="0.3" />
+                                <rect x="70" y="35" width="260" height="140" rx="14" fill="#132c21"
+                                    stroke="rgba(16,185,129,0.3)" stroke-width="1.5" />
+                                <circle cx="95" cy="55" r="6" fill="#10b981" />
+                                <rect x="110" y="50" width="110" height="10" rx="4" fill="#ffffff" opacity="0.8" />
+                                <rect x="95" y="75" width="210" height="14" rx="4" fill="#10b981" opacity="0.4" />
+                                <rect x="95" y="98" width="170" height="14" rx="4" fill="#10b981" opacity="0.4" />
+                                <rect x="95" y="121" width="190" height="14" rx="4" fill="#10b981" opacity="0.4" />
+                                <defs>
+                                    <radialGradient id="p-drs-glow" cx="0.5" cy="0.5" r="0.5">
+                                        <stop stop-color="#10b981" />
+                                        <stop offset="1" stop-color="#06b6d4" stop-opacity="0" />
+                                    </radialGradient>
+                                </defs>
+                            </svg>
+                            <div class="project-preview-overlay">
+                                <button class="btn btn-sm btn-primary quick-view-trigger"
+                                    data-project-id="diu-scrapper">Quick View</button>
+                                <a href="https://github.com/Likhon545466/DIU_Routine_Scrapper" target="_blank"
+                                    rel="noopener noreferrer" class="btn-icon" aria-label="GitHub Repository">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="tag-pill">Python</span>
+                                <span class="tag-pill">BeautifulSoup</span>
+                                <span class="tag-pill">Automation</span>
+                            </div>
+                            <h4 class="project-title">
+                                <span>DIU_Routine_Scrapper</span>
+                                <span class="tag-pill" style="color: #f59e0b;">⭐ 1</span>
+                            </h4>
+                            <p class="project-desc">
+                                Automated university class schedule and routine parser tool built in Python for fast
+                                academic timetable extraction and normalization.
+                            </p>
+                            <div class="project-card-footer">
+                                <div class="project-lang-pill">
+                                    <span class="lang-indicator-dot" style="background: #3572A5;"></span>
+                                    <span>Python</span>
+                                </div>
+                                <div class="project-links-group">
+                                    <button class="quick-view-btn quick-view-trigger"
+                                        data-project-id="diu-scrapper">Details</button>
+                                    <a href="https://github.com/Likhon545466/DIU_Routine_Scrapper" target="_blank"
+                                        rel="noopener noreferrer" class="btn-icon" style="width:34px;height:34px;"
+                                        title="View Source">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                                            <polyline points="7 7 17 7 17 17"></polyline>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6: Morphe-AutoBuilds -->
+                    <div class="project-card spotlight-card reveal reveal-delay-2" data-category="python">
+                        <div class="project-preview-box">
+                            <svg class="project-preview-svg" viewBox="0 0 400 210" fill="none">
+                                <rect width="400" height="210" fill="#1f0f1b" />
+                                <circle cx="200" cy="105" r="70" fill="url(#p-morphe-glow)" opacity="0.3" />
+                                <rect x="70" y="35" width="260" height="140" rx="14" fill="#36172d"
+                                    stroke="rgba(236,72,153,0.3)" stroke-width="1.5" />
+                                <circle cx="95" cy="55" r="6" fill="#ec4899" />
+                                <rect x="110" y="50" width="130" height="10" rx="4" fill="#ffffff" opacity="0.8" />
+                                <path d="M95 105 L135 80 L175 105 L215 80 L255 105 L295 80" stroke="#ec4899"
+                                    stroke-width="3" fill="none" stroke-linecap="round" />
+                                <defs>
+                                    <radialGradient id="p-morphe-glow" cx="0.5" cy="0.5" r="0.5">
+                                        <stop stop-color="#ec4899" />
+                                        <stop offset="1" stop-color="#a855f7" stop-opacity="0" />
+                                    </radialGradient>
+                                </defs>
+                            </svg>
+                            <div class="project-preview-overlay">
+                                <button class="btn btn-sm btn-primary quick-view-trigger" data-project-id="morphe">Quick
+                                    View</button>
+                                <a href="https://github.com/Likhon545466/Morphe-AutoBuilds" target="_blank"
+                                    rel="noopener noreferrer" class="btn-icon" aria-label="GitHub Repository">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span class="tag-pill">Python</span>
+                                <span class="tag-pill">CI/CD</span>
+                                <span class="tag-pill">Actions</span>
+                            </div>
+                            <h4 class="project-title">
+                                <span>Morphe-AutoBuilds</span>
+                                <span class="tag-pill" style="color: #a855f7;">⚙️ Auto Pipeline</span>
+                            </h4>
+                            <p class="project-desc">
+                                Automated daily workflow compiling and publishing Morphe releases every 24 hours using
+                                scheduled GitHub Actions pipelines.
+                            </p>
+                            <div class="project-card-footer">
+                                <div class="project-lang-pill">
+                                    <span class="lang-indicator-dot" style="background: #3572A5;"></span>
+                                    <span>Python</span>
+                                </div>
+                                <div class="project-links-group">
+                                    <button class="quick-view-btn quick-view-trigger"
+                                        data-project-id="morphe">Details</button>
+                                    <a href="https://github.com/Likhon545466/Morphe-AutoBuilds" target="_blank"
+                                        rel="noopener noreferrer" class="btn-icon" style="width:34px;height:34px;"
+                                        title="View Source">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                                            <polyline points="7 7 17 7 17 17"></polyline>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Experience & Career Milestones -->
+        <section class="section" id="experience">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Milestones</span>
+                    <h2 class="section-title">Journey & <span class="gradient-text">Experience</span></h2>
+                    <p class="section-subtitle">A chronological track record of software engineering leadership, mobile
+                        tools, and development milestones.</p>
+                </div>
+
+                <div class="timeline-wrapper">
+                    <div class="timeline-line"></div>
+
+                    <!-- Milestone 1 -->
+                    <div class="timeline-node reveal">
+                        <div class="timeline-bullet">
+                            <div class="timeline-bullet-inner"></div>
+                        </div>
+                        <div class="timeline-card">
+                            <span class="timeline-badge-date">2024 — Present</span>
+                            <h3 class="timeline-role-title">Lead Architect & Developer — DIU Campus Schedule</h3>
+                            <div class="timeline-org-text">Campus Academic Tools & Open-Source Mobile Ecosystem</div>
+                            <p class="timeline-description">
+                                Architecting the comprehensive DIU Campus Schedule platform. Leading development across
+                                the Python routine scraping engine,
+                                native Android Jetpack Compose interfaces, and cross-platform Flutter client
+                                applications. Enabling instant offline-cached
+                                routine access for university students and teachers.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 2 -->
+                    <div class="timeline-node reveal reveal-delay-1">
+                        <div class="timeline-bullet">
+                            <div class="timeline-bullet-inner"></div>
+                        </div>
+                        <div class="timeline-card">
+                            <span class="timeline-badge-date">2022 — 2024</span>
+                            <h3 class="timeline-role-title">Mobile & Automation Software Builder</h3>
+                            <div class="timeline-org-text">Independent Open-Source Creator & Toolmaker</div>
+                            <p class="timeline-description">
+                                Engineered privacy-focused Android browsers (`lightweight_browser`), personal finance
+                                managers (`cashbook`), and automated
+                                24/7 CI/CD build matrixes with GitHub Actions. Deepened expertise in Kotlin coroutines,
+                                Room caching, and Material You design.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 3 -->
+                    <div class="timeline-node reveal reveal-delay-2">
+                        <div class="timeline-bullet">
+                            <div class="timeline-bullet-inner"></div>
+                        </div>
+                        <div class="timeline-card">
+                            <span class="timeline-badge-date">2020 — 2022</span>
+                            <h3 class="timeline-role-title">Computer Science Foundations & OOP</h3>
+                            <div class="timeline-org-text">Academic Foundations & Systems Exploration</div>
+                            <p class="timeline-description">
+                                Mastered fundamental Data Structures, Algorithms, Object-Oriented Software Principles
+                                (Java, Kotlin, Python),
+                                clean architectural patterns, and Linux systems programming.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Architecture & Engineering Insights (FAQ / Principles) -->
+        <section class="section" id="faq">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Engineering Mindset</span>
+                    <h2 class="section-title">Architecture & <span class="gradient-text">Insights</span></h2>
+                    <p class="section-subtitle">Deep dive into technical tradeoffs, architectural principles, and engineering philosophies behind my work.</p>
+                </div>
+
+                <div class="faq-grid reveal">
+                    <!-- FAQ 1: Scraping & Caching Resilience -->
+                    <details class="faq-card" name="faq" open>
+                        <summary class="faq-summary">
+                            <span>How does the DIU Campus Schedule platform maintain 99.9% uptime despite portal volatility?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-content">
+                            The ecosystem uses an <strong>offline-first local caching architecture</strong> combined with normalized JSON schemas. The Python extraction parser validates incoming HTML tables using structural fingerprints rather than fragile element IDs. Once parsed, data is synchronized and cached in <strong>SQLite / Room DB</strong> on client devices. Even if campus servers go offline during peak registration rushes, students access cached timetables in under <strong>15ms</strong>.
+                        </div>
+                    </details>
+
+                    <!-- FAQ 2: Jetpack Compose vs Legacy XML -->
+                    <details class="faq-card" name="faq">
+                        <summary class="faq-summary">
+                            <span>Why choose Kotlin & Jetpack Compose over legacy XML layouts?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-content">
+                            Declarative UI with Jetpack Compose dramatically eliminates boilerplate, eliminates <code>findViewById</code> null-safety bugs, and accelerates UI iteration by 3x. Paired with <strong>Kotlin Coroutines, StateFlow, and Material You (M3)</strong> dynamic color palettes, Compose ensures effortless 60/120fps animations, intuitive state hoisting, and seamless dark/light theme adaptations.
+                        </div>
+                    </details>
+
+                    <!-- FAQ 3: Flutter & Cross-Platform State Management -->
+                    <details class="faq-card" name="faq">
+                        <summary class="faq-summary">
+                            <span>What is your architectural philosophy when building in Flutter?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-content">
+                            I follow <strong>Clean Architecture (Domain, Data, and Presentation layers)</strong> with reactive state management (Provider / Riverpod / Bloc depending on scale). Business logic is completely decoupled from UI widgets, enabling pure unit testing, independent repository caching, and instant code reuse across Android, iOS, and Web.
+                        </div>
+                    </details>
+
+                    <!-- FAQ 4: Availability & Roles -->
+                    <details class="faq-card" name="faq">
+                        <summary class="faq-summary">
+                            <span>Are you currently available for hiring, freelance contracts, or technical collaboration?</span>
+                            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </summary>
+                        <div class="faq-content">
+                            <strong>Yes!</strong> I am actively open to Junior / Mid-Level Software Engineer roles in Android, Flutter, and Full-Stack development, as well as remote freelance mobile applications, campus automation projects, and open-source collaborations worldwide.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Contact Section & Interaction Hub -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">Let's Connect</span>
+                    <h2 class="section-title">Ready to Build <span class="gradient-text">Something Extraordinary?</span>
+                    </h2>
+                    <p class="section-subtitle">Whether you have an Android/Flutter opportunity, a collaborative idea,
+                        or an engineering question, let's talk.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Cards Stack -->
+                    <div class="contact-cards-stack reveal">
+                        <!-- Email Card -->
+                        <div class="contact-card-modern">
+                            <div class="contact-icon-bubble">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                    </path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="contact-label-title">Email Directly</div>
+                                <div class="contact-value-text">raisulislamlikhon12@gmail.com</div>
+                            </div>
+                            <button class="contact-copy-pill copy-btn"
+                                data-clipboard="raisulislamlikhon12@gmail.com">Copy</button>
+                        </div>
+
+                        <!-- GitHub Profile Card -->
+                        <a href="https://github.com/Likhon545466" target="_blank" rel="noopener noreferrer"
+                            class="contact-card-modern">
+                            <div class="contact-icon-bubble">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="contact-label-title">GitHub</div>
+                                <div class="contact-value-text">github.com/Likhon545466</div>
+                            </div>
+                            <span class="contact-copy-pill">Visit ↗</span>
+                        </a>
+
+                        <!-- Instagram Card -->
+                        <a href="https://www.instagram.com/likhsout" target="_blank" rel="noopener noreferrer"
+                            class="contact-card-modern">
+                            <div class="contact-icon-bubble">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="contact-label-title">Instagram</div>
+                                <div class="contact-value-text">@likhsout</div>
+                            </div>
+                            <span class="contact-copy-pill">Follow ↗</span>
+                        </a>
+
+                        <!-- Status Pill -->
+                        <div class="contact-card-modern">
+                            <div class="contact-icon-bubble" style="color: #10b981;">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="contact-label-title">Current Status</div>
+                                <div class="contact-value-text" style="color: #34d399;">Open for Opportunities &
+                                    Projects</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Card -->
+                    <div class="contact-form-glass spotlight-card reveal reveal-delay-1">
+                        <form id="contact-form" novalidate>
+                            <div class="form-group">
+                                <label for="user-name" class="form-label">Your Name *</label>
+                                <input type="text" id="user-name" name="name" class="form-control"
+                                    placeholder="e.g. Sarah Jenkins" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="user-email" class="form-label">Your Email *</label>
+                                <input type="email" id="user-email" name="email" class="form-control"
+                                    placeholder="e.g. sarah@company.com" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="user-subject" class="form-label">Subject</label>
+                                <input type="text" id="user-subject" name="subject" class="form-control"
+                                    placeholder="e.g. Android Development Opportunity / Mobile App Project">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="user-message" class="form-label">Your Message *</label>
+                                <textarea id="user-message" name="message" class="form-control"
+                                    placeholder="Tell me about your project, timeline, and goals..."
+                                    required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <span>Send Message</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Quick View Modal -->
+    <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-project-title">Project Details</h3>
+                <button class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image-preview" id="modal-project-preview"></div>
+                <div class="modal-section-heading">Overview</div>
+                <p id="modal-project-desc"></p>
+
+                <div class="modal-section-heading">Technologies Used</div>
+                <div class="modal-tags-list" id="modal-project-tags"></div>
+
+                <div class="modal-section-heading">Architecture & Key Features</div>
+                <p id="modal-project-features"></p>
+            </div>
+            <div class="modal-footer">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"
+                    id="modal-primary-link">
+                    <span>View Repository</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Command Palette (Ctrl + K) Modal -->
+    <div id="cmd-palette" class="cmd-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="cmd-modal">
+            <div class="cmd-search-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="cmd-search-icon">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="cmd-input" class="cmd-input" placeholder="Type a command, jump to section, or search projects..." aria-label="Search actions or projects">
+                <kbd class="cmd-esc-kbd">ESC</kbd>
+            </div>
+            <div class="cmd-list" id="cmd-list">
+                <!-- Group: Navigation -->
+                <div class="cmd-category-title">Quick Navigation</div>
+                <div class="cmd-item" data-action="nav" data-target="#hero">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">🏠</span>
+                        <span>Home</span>
+                    </div>
+                    <span class="cmd-item-hint">Jump</span>
+                </div>
+                <div class="cmd-item" data-action="nav" data-target="#about">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">👨‍💻</span>
+                        <span>About Me & Terminal</span>
+                    </div>
+                    <span class="cmd-item-hint">Jump</span>
+                </div>
+                <div class="cmd-item" data-action="nav" data-target="#skills">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">⚡</span>
+                        <span>Skills & Technologies</span>
+                    </div>
+                    <span class="cmd-item-hint">Jump</span>
+                </div>
+                <div class="cmd-item" data-action="nav" data-target="#projects">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">📦</span>
+                        <span>Projects & Repositories</span>
+                    </div>
+                    <span class="cmd-item-hint">Jump</span>
+                </div>
+                <div class="cmd-item" data-action="nav" data-target="#experience">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">🚀</span>
+                        <span>Journey & Milestones</span>
+                    </div>
+                    <span class="cmd-item-hint">Jump</span>
+                </div>
+                <div class="cmd-item" data-action="nav" data-target="#faq">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">💡</span>
+                        <span>Architecture & Insights</span>
+                    </div>
+                    <span class="cmd-item-hint">Jump</span>
+                </div>
+                <div class="cmd-item" data-action="nav" data-target="#contact">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">✉️</span>
+                        <span>Contact & Connect</span>
+                    </div>
+                    <span class="cmd-item-hint">Jump</span>
+                </div>
+
+                <!-- Group: Quick Actions -->
+                <div class="cmd-category-title">Actions & Credentials</div>
+                <div class="cmd-item" data-action="resume">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">📄</span>
+                        <span>View / Download Resume (CV)</span>
+                    </div>
+                    <span class="cmd-item-hint">Open</span>
+                </div>
+                <div class="cmd-item" data-action="copy-email">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">📋</span>
+                        <span>Copy Email (raisulislamlikhon12@gmail.com)</span>
+                    </div>
+                    <span class="cmd-item-hint">Action</span>
+                </div>
+                <div class="cmd-item" data-action="toggle-theme">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">🌓</span>
+                        <span>Toggle Dark / Light Theme</span>
+                    </div>
+                    <span class="cmd-item-hint">Switch</span>
+                </div>
+                <div class="cmd-item" data-action="github">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">🐙</span>
+                        <span>Open GitHub Profile (@Likhon545466)</span>
+                    </div>
+                    <span class="cmd-item-hint">Visit ↗</span>
+                </div>
+
+                <!-- Group: Projects -->
+                <div class="cmd-category-title">Featured Projects</div>
+                <div class="cmd-item" data-action="project" data-project-id="diu-schedule">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">🎓</span>
+                        <span>DIU Campus Schedule Ecosystem</span>
+                    </div>
+                    <span class="cmd-item-hint">Quick View</span>
+                </div>
+                <div class="cmd-item" data-action="project" data-project-id="browser">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">🌐</span>
+                        <span>lightweight_browser (Android Compose)</span>
+                    </div>
+                    <span class="cmd-item-hint">Quick View</span>
+                </div>
+                <div class="cmd-item" data-action="project" data-project-id="cashbook">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">💰</span>
+                        <span>cashbook (Flutter Finance)</span>
+                    </div>
+                    <span class="cmd-item-hint">Quick View</span>
+                </div>
+                <div class="cmd-item" data-action="project" data-project-id="watcher">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">🎬</span>
+                        <span>watcher (Flutter Media Tracker)</span>
+                    </div>
+                    <span class="cmd-item-hint">Quick View</span>
+                </div>
+                <div class="cmd-item" data-action="project" data-project-id="diu-scrapper">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">🐍</span>
+                        <span>DIU_Routine_Scrapper (Python Engine)</span>
+                    </div>
+                    <span class="cmd-item-hint">Quick View</span>
+                </div>
+                <div class="cmd-item" data-action="project" data-project-id="morphe">
+                    <div class="cmd-item-left">
+                        <span class="cmd-item-icon">⚙️</span>
+                        <span>Morphe-AutoBuilds (CI/CD Matrix)</span>
+                    </div>
+                    <span class="cmd-item-hint">Quick View</span>
+                </div>
+            </div>
+            <div class="cmd-footer">
+                <span>Navigation: <kbd class="cmd-kbd">↑</kbd> <kbd class="cmd-kbd">↓</kbd> to select</span>
+                <span>Press <kbd class="cmd-kbd">Enter</kbd> to execute • <kbd class="cmd-kbd">Esc</kbd> to dismiss</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Resume Modal -->
+    <div id="resume-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-container resume-modal-container">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title">Raisul Islam Likhon — Resume</h3>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Android, Flutter & Full-Stack Engineer • Dhaka, Bangladesh</div>
+                </div>
+                <button class="modal-close-btn" id="resume-close-btn" aria-label="Close resume modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body resume-modal-body">
+                <div class="resume-hero-strip">
+                    <div>
+                        <div class="resume-badge-tag">Open for Opportunities</div>
+                        <h4 style="font-size: 1.25rem; font-weight: 700; margin-top: 0.35rem;">Software Engineering Profile</h4>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;">
+                            Creator of <strong>DIU Campus Schedule</strong>, crafting high-performance native Android apps (Compose/Kotlin), cross-platform mobile systems (Flutter), and resilient Python scraping pipelines.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="resume-section-block">
+                    <div class="modal-section-heading">Core Competencies</div>
+                    <div class="modal-tags-list">
+                        <span class="tag-pill">Android Native (Kotlin & Jetpack Compose)</span>
+                        <span class="tag-pill">Flutter & Dart Cross-Platform</span>
+                        <span class="tag-pill">Material You (M3) Design</span>
+                        <span class="tag-pill">Python 3 Automation & Web Scraping</span>
+                        <span class="tag-pill">SQLite / Room Offline-First Database</span>
+                        <span class="tag-pill">GitHub Actions CI/CD Matrix</span>
+                        <span class="tag-pill">Clean Architecture & OOP</span>
+                        <span class="tag-pill">Git / Linux Systems</span>
+                    </div>
+                </div>
+
+                <div class="resume-section-block">
+                    <div class="modal-section-heading">Flagship Work Experience</div>
+                    <div class="resume-timeline-mini">
+                        <div class="resume-job-item">
+                            <div class="resume-job-title-row">
+                                <span style="font-weight: 700; color: var(--text-main);">Lead Architect & Creator — DIU Campus Schedule</span>
+                                <span class="resume-job-date">2024 — Present</span>
+                            </div>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem;">
+                                Engineered end-to-end academic timetable solution for Daffodil International University. Built Python routine parsing engine, Android Compose client, and Flutter cross-platform app delivering offline schedule caching (&lt;15ms latency) to university students.
+                            </p>
+                        </div>
+                        <div class="resume-job-item" style="margin-top: 1rem;">
+                            <div class="resume-job-title-row">
+                                <span style="font-weight: 700; color: var(--text-main);">Mobile & Automation Engineer — Open-Source Projects</span>
+                                <span class="resume-job-date">2022 — Present</span>
+                            </div>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem;">
+                                Published privacy-focused browser (<code>lightweight_browser</code>), expense tracker (<code>cashbook</code>), entertainment tracker (<code>watcher</code>), and 24/7 automated GitHub Actions pipeline (<code>Morphe-AutoBuilds</code>).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resume-section-block">
+                    <div class="modal-section-heading">Education</div>
+                    <div style="font-size: 0.9rem; font-weight: 600;">B.Sc. in Computer Science & Engineering</div>
+                    <div style="font-size: 0.82rem; color: var(--text-muted);">Daffodil International University (DIU), Dhaka, Bangladesh</div>
+                </div>
+            </div>
+            <div class="modal-footer" style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="font-size: 0.8rem; color: var(--text-dim);">
+                    Contact: <span style="color: var(--primary-light);">raisulislamlikhon12@gmail.com</span>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button id="resume-print-btn" class="btn btn-secondary btn-sm">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        <span>Print / Save PDF</span>
+                    </button>
+                    <a href="mailto:raisulislamlikhon12@gmail.com?subject=Job%20Opportunity%20/%20Project%20Inquiry" class="btn btn-primary btn-sm">
+                        <span>Contact Directly</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="7" y1="17" x2="17" y2="7"></line>
+                            <polyline points="7 7 17 7 17 17"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <a href="#hero" class="brand-logo" aria-label="Likhon Home">
+                    <span class="brand-badge">L</span>
+                    <span>Likhon<span class="gradient-text">.fellowship</span></span>
+                </a>
+
+                <ul class="footer-nav-list">
+                    <li><a href="#hero" class="footer-nav-link">Home</a></li>
+                    <li><a href="#about" class="footer-nav-link">About</a></li>
+                    <li><a href="#skills" class="footer-nav-link">Skills</a></li>
+                    <li><a href="#projects" class="footer-nav-link">Projects</a></li>
+                    <li><a href="#experience" class="footer-nav-link">Milestones</a></li>
+                    <li><a href="#faq" class="footer-nav-link">Insights</a></li>
+                    <li><a href="#contact" class="footer-nav-link">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2026</span> Raisul Islam Likhon (<a
+                        href="https://github.com/Likhon545466" target="_blank" rel="noopener noreferrer"
+                        style="color: var(--primary);">@Likhon545466</a>). All rights reserved.</p>
+                <p>Designed with Glassmorphic Aesthetics & Modern Web Standards.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Circular Scroll Progress Back-To-Top Button -->
+    <div id="back-to-top" class="back-to-top-progress" title="Back to Top" aria-label="Scroll back to top">
+        <svg class="progress-circle-svg" viewBox="0 0 50 50">
+            <circle class="progress-circle-bg" cx="25" cy="25" r="23" />
+            <circle class="progress-circle-bar" id="progress-bar-circle" cx="25" cy="25" r="23" />
+        </svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <!-- Interactivity & Logic Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
