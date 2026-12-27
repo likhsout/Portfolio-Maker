@@ -27,11 +27,13 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "shared"))
-from common import ROOT, icons, load, profile, theme, write  # noqa: E402
+from common import ROOT, frame, icons, load, per_row, profile, theme, write  # noqa: E402
 
 E = html.escape
 P, THEME, ICONS = profile(), theme(), icons()
 ME, USER = P["person"], P["github_user"]
+PER_ROW = per_row(P, "readme")
+FLOWING = P["readme"].get("banner", "flowing") == "flowing"
 BRAND = load("shared", "brand-icons.json")  # toolkit chip logos: 24 x 24 paths from Simple Icons (CC0), keyed by chip label
 ALT = f"{ME['name']}, {ME['place']}. {ME['tagline']}"
 TOOLKIT_ALT = "Toolkit. " + "; ".join(f"{k['group']}: {', '.join(k['items'])}" for k in P["toolkit"])
@@ -120,6 +122,14 @@ def text(s, x, y, size, face, fill, anchor="start", track=0.0):
     return f'<path fill="{fill}" transform="translate({x:.2f} {y:.2f}) scale({k:.5f} {-k:.5f})" d="{f.outline(s, track)}"/>'
 
 
+def fit(s, size, face, max_w):
+    """The size at which s fits on one line, at most a quarter smaller than asked."""
+    small = size * min(1, max_w / FACES[face].width(s, size))
+    if small < size * .75:
+        sys.exit(f"\"{s}\" is too long for a card with {PER_ROW} in a row. Shorten it, or put fewer cards in a row.")
+    return small
+
+
 def _greedy(s, size, face, max_w):
     f, lines, cur = FACES[face], [], ""
     for word in s.split():
@@ -204,29 +214,72 @@ def svg(w, h, title, body, motion=True):
 # ───────────────────────────── the images ─────────────────────────────
 
 
+# One 16 second loop: look around, tilt, wiggle the antennae, hop, with a blink between each.
+ANDROID_MOTION = """<style>
+.eye{transform-box:fill-box;transform-origin:center}.al{transform-origin:-33px -19px}.ar{transform-origin:33px -19px}.hd{transform-origin:0 34px}
+@media (prefers-reduced-motion:no-preference){
+.eye{animation:blink 16s linear infinite}.eyes{animation:look 16s ease-in-out infinite}.hd{animation:head 16s ease-in-out infinite}
+.al{animation:al 16s ease-in-out infinite}.ar{animation:ar 16s ease-in-out infinite}
+}
+@keyframes blink{0%,1.5%,3.5%,12%,14%,24%,26%,49%,51%,53%,73%,75%,95%,97%,100%{transform:scaleY(1)}2.5%,13%,25%,50%,52%,74%,96%{transform:scaleY(.1)}}
+@keyframes look{0%,4%{transform:translateX(0)}7%,12%{transform:translateX(-7px)}15%,20%{transform:translateX(7px)}23%,100%{transform:translateX(0)}}
+@keyframes head{0%,27%{transform:none}31%,36%{transform:rotate(-11deg)}41%,46%{transform:rotate(11deg)}50%,77%{transform:none}
+79%{transform:scale(1.08,.88)}82%{transform:translateY(-22px) scale(.96,1.05)}85%{transform:scale(1.07,.9)}87%{transform:translateY(-4px)}89%,100%{transform:none}}
+@keyframes al{0%,54%{transform:none}56%,60%{transform:rotate(-16deg)}58%,62%{transform:rotate(10deg)}64%{transform:rotate(-5deg)}66%,79%{transform:none}82%{transform:rotate(-9deg)}85%{transform:rotate(12deg)}89%,100%{transform:none}}
+@keyframes ar{0%,54%{transform:none}56%,60%{transform:rotate(16deg)}58%,62%{transform:rotate(-10deg)}64%{transform:rotate(5deg)}66%,79%{transform:none}82%{transform:rotate(9deg)}85%{transform:rotate(-12deg)}89%,100%{transform:none}}
+</style>"""
+
+
 def android(color, eye):
-    """The Android robot's head, centred on 0, 0: a dome, two antennae and two eyes."""
-    return (f'<path d="M-62 34A62 62 0 0 1 62 34Z" fill="{color}"/>'
-            f'<path d="M-33-19L-47-43M33-19L47-43" fill="none" stroke="{color}" stroke-width="8" stroke-linecap="round"/>'
-            f'<circle cx="-27" cy="7" r="6.5" fill="{eye}"/><circle cx="27" cy="7" r="6.5" fill="{eye}"/>')
+    """The Android robot's head, centred on 0, 0: a dome, two antennae and two eyes, each able to move."""
+    ant = f'fill="none" stroke="{color}" stroke-width="8" stroke-linecap="round"'
+    return (f'{ANDROID_MOTION}<g class="hd"><path class="al" d="M-33-19L-47-43" {ant}/><path class="ar" d="M33-19L47-43" {ant}/>'
+            f'<path d="M-62 34A62 62 0 0 1 62 34Z" fill="{color}"/>'
+            f'<g class="eyes"><circle class="eye" cx="-27" cy="7" r="6.5" fill="{eye}"/><circle class="eye" cx="27" cy="7" r="6.5" fill="{eye}"/></g></g>')
+
+
+def flow(cx, cy, scale, main, gold, plum, steps=36):
+    """The flowing frame: gold and plum layers rock behind the main shape. The <animate> element ignores the reduced
+    motion setting, so a still copy of the shape takes its place for people who ask for less movement."""
+    frames = [frame(k / steps) for k in range(steps)]
+    morph = f'<animate attributeName="d" dur="20s" repeatCount="indefinite" values="{";".join(frames + frames[:1])}"/>'
+
+    def layers(ref):
+        return (f'<g class="rock-b"><use href="#{ref}" transform="scale(1.1)" fill="{plum}"/></g>'
+                f'<g class="rock-a"><use href="#{ref}" transform="scale(1.1)" fill="{gold}"/></g><use href="#{ref}" fill="{main}"/>')
+    return (f'<style>.still{{display:none}}.rock-a{{transform:rotate(-7deg)}}.rock-b{{opacity:.6;transform:rotate(12deg)}}'
+            f'@media (prefers-reduced-motion:reduce){{.moving{{display:none}}.still{{display:inline}}}}'
+            f'@media (prefers-reduced-motion:no-preference){{.rock-a{{animation:rock 11s cubic-bezier(.45,0,.55,1) infinite alternate}}'
+            f'.rock-b{{animation:rock2 13s cubic-bezier(.45,0,.55,1) infinite alternate}}}}'
+            f'@keyframes rock{{from{{transform:rotate(-8deg)}}to{{transform:rotate(8deg)}}}}'
+            f'@keyframes rock2{{from{{transform:rotate(14deg)}}to{{transform:rotate(-6deg)}}}}</style>'
+            f'<defs><path id="fm" d="{frames[0]}">{morph}</path><path id="fs" d="{frames[0]}"/></defs>'
+            f'<g transform="translate({cx} {cy}) scale({scale})"><g class="moving">{layers("fm")}</g><g class="still">{layers("fs")}</g></g>')
 
 
 def hero_mark(t):
     """The picture inside the big banner shape: readme.hero_icon in the profile."""
     name = P["readme"]["hero_icon"]
-    return android(t["hero_mark"], t["hero_shape"]) if name == "android" else icon(name, -58, -58, 116, t["hero_mark"], 1.8)
+    if name == "android":
+        return android(t["hero_mark"], t["hero_shape"])
+    return f'<g class="pop">{icon(name, -58, -58, 116, t["hero_mark"], 1.8)}</g>'
 
 
 def hero(t):
     W, H = 880, 330
+    if FLOWING:
+        banner = [flow(724, 165, 2.95, t["hero_shape"], t["hero_pill"], t["hero_blob"]), f'<g transform="translate(724 164)">{hero_mark(t)}</g>']
+        blob, star = "540 262", (462, 284)
+    else:
+        banner = [cookie(750, 120, 400, t["hero_shape"]), f'<g transform="translate(750 126)">{hero_mark(t)}</g>']
+        blob, star = "588 254", (512, 292)
     o = ['<defs><clipPath id="c"><rect width="880" height="330" rx="44"/></clipPath></defs><g clip-path="url(#c)">',
          f'<rect width="{W}" height="{H}" fill="{t["hero_bg"]}"/>',
-         cookie(750, 120, 400, t["hero_shape"]),
-         f'<g transform="translate(750 126)"><g class="pop">{hero_mark(t)}</g></g>',
+         *banner,
          f'<g transform="translate(514 63)"><g class="float"><rect x="-66" y="-29" width="132" height="58" rx="29" fill="{t["hero_pill"]}"/></g></g>',
-         f'<g transform="translate(588 254)"><rect class="morph" x="-42" y="-42" width="84" height="84" rx="42" fill="{t["hero_blob"]}"/></g>']
+         f'<g transform="translate({blob})"><rect class="morph" x="-42" y="-42" width="84" height="84" rx="42" fill="{t["hero_blob"]}"/></g>']
     o.append(sparkle(478, 168, 1.25, t["hero_shape"]))
-    o.append(sparkle(512, 292, 0.8, t["hero_pill"], delay=1.2))
+    o.append(sparkle(*star, 0.8, t["hero_pill"], delay=1.2))
     pw = FACES["bold"].width(ME["place"], 15) + 36
     o.append(f'<rect x="40" y="52" width="{pw:.1f}" height="35" rx="17.5" fill="{t["tag_bg"]}"/>')
     o.append(text(ME["place"], 58, 75, 15, "bold", t["tag_fg"]))
@@ -284,21 +337,55 @@ def featured(t, eyebrow, title, desc, tags, ic, role, label):
     return svg(W, H, f"{title}. {desc} Built with {', '.join(tags)}.", "".join(o))
 
 
+def too_long(title):
+    sys.exit(f"{title}: the description is too long for a card with {PER_ROW} in a row. Shorten it, or add a shorter readme_short.")
+
+
 def card(t, title, desc, tags, ic, role):
-    W, H, c = 432, 204, t[role]
+    return (wide_card if PER_ROW == 2 else tall_card)(t[role], title, desc, tags, ic)
+
+
+def wide_card(c, title, desc, tags, ic):
+    """Two in a row: the icon sits beside the title."""
+    W, H, tags = 432, 204, " · ".join(tags)
     o = [f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="32"/></clipPath></defs>'
          f'<rect width="{W}" height="{H}" rx="32" fill="{c["bg"]}"/>',
          (f'<g clip-path="url(#c)">{cookie(W - 6, H + 2, 170, c["deco"], cls="slow")}</g>'
           f'<circle cx="{W - 44}" cy="52" r="18" fill="{c["deco"]}"/>' + icon("arrow", W - 53, 43, 18, c["fg"], 2.2)),
          cookie(52, 52, 70, c["ibg"]),
          f'<g transform="translate(52 52)"><g class="pop">{icon(ic, -13, -13, 26, c["ifg"])}</g></g>',
-         text(title, 92, 60, 23, "bold", c["fg"])]
+         text(title, 92, 60, fit(title, 23, "bold", W - 92 - 70), "bold", c["fg"])]
     lines = wrap(desc, 15.5, "regular", 350)
     if len(lines) > 3:
-        sys.exit(f"{title}: the description is too long for a card (three lines). Shorten it, or add a shorter readme_short.")
+        too_long(title)
     for i, line in enumerate(lines):
         o.append(text(line, 26, 110 + i * 23, 15.5, "regular", c["sub"]))
     o.append(text(tags, 26, H - 26, 14, "bold", c["fg"]))
+    return svg(W, H, f"{title}. {desc} {tags}.", "".join(o))
+
+
+# width, height, side padding, title size, text size, line height, most lines, tag size: drawn close to the size shown
+TALL = {3: (288, 252, 22, 21, 15, 21, 3, 13.5), 4: (212, 252, 18, 17.5, 13.5, 18.5, 4, 12)}
+
+
+def tall_card(c, title, desc, tags, ic):
+    """Three or four in a row: the icon sits above the title."""
+    W, H, pad, ts, ds, lh, most, gs = TALL[PER_ROW]
+    k = pad + 32
+    o = [f'<defs><clipPath id="c"><rect width="{W}" height="{H}" rx="30"/></clipPath></defs>'
+         f'<rect width="{W}" height="{H}" rx="30" fill="{c["bg"]}"/>'
+         f'<g clip-path="url(#c)">{cookie(W - 4, H + 4, 130 if PER_ROW == 3 else 104, c["deco"], cls="slow")}</g>'
+         f'<circle cx="{W - pad - 18}" cy="42" r="18" fill="{c["deco"]}"/>' + icon("arrow", W - pad - 27, 33, 18, c["fg"], 2.2),
+         cookie(k, 54, 68, c["ibg"]),
+         f'<g transform="translate({k} 54)"><g class="pop">{icon(ic, -13, -13, 26, c["ifg"])}</g></g>',
+         text(title, pad, 122, fit(title, ts, "bold", W - 2 * pad), "bold", c["fg"])]
+    lines = wrap(desc, ds, "regular", W - 2 * pad)
+    if len(lines) > most:
+        too_long(title)
+    for i, line in enumerate(lines):
+        o.append(text(line, pad, 122 + ts * .3 + lh + i * lh, ds, "regular", c["sub"]))
+    tags = " · ".join(tags)
+    o.append(text(tags, pad, H - 22, fit(tags, gs, "bold", W - 2 * pad), "bold", c["fg"]))
     return svg(W, H, f"{title}. {desc} {tags}.", "".join(o))
 
 
@@ -364,7 +451,7 @@ def pictures(t):
     for p, role in zip(FEATURED, ("crim", "plum")):
         files["feature-" + slug(p["id"])] = featured(t, p["eyebrow"], p["title"], short(p), p["tags"], p["icon"], role, p["links"][0]["label"])
     for i, p in enumerate(CARDS):
-        files["card-" + slug(p["id"])] = card(t, p["title"], short(p), " · ".join(p["tags"]), p["icon"], "rose" if i % 4 in (0, 3) else "amber")
+        files["card-" + slug(p["id"])] = card(t, p["title"], short(p), p["tags"], p["icon"], "amber" if sum(divmod(i, PER_ROW)) % 2 else "rose")
     for name, label, ic, _, style in buttons():
         files[name] = button(t, label, ic, style)
     for title in sections():
@@ -386,7 +473,9 @@ def markdown():
     for p in FEATURED:
         out += [f'<a href="{E(link(p))}">' + pic("feature-" + slug(p["id"]), f'{p["title"]}: {short(p)}', 'width="100%"') + "</a>", ""]
     out.append('<p align="center">')
-    out += [f'  <a href="{E(link(p))}">' + pic("card-" + slug(p["id"]), f'{p["title"]}: {short(p)}', 'width="49%"') + "</a>" for p in CARDS]
+    # Widths in pixels: a full row on a computer, and fewer, still readable, cards per row on a phone.
+    size = {2: 'width="49%"', 3: 'width="272"', 4: 'width="203"'}[PER_ROW]
+    out += [f'  <a href="{E(link(p))}">' + pic("card-" + slug(p["id"]), f'{p["title"]}: {short(p)}', size) + "</a>" for p in CARDS]
     out += ["</p>", ""]
     if P["readme"].get("snake"):
         raw = f"https://raw.githubusercontent.com/{USER}/{USER}/output/snake-"

@@ -12,18 +12,18 @@ import argparse
 import datetime
 import html
 import json
-import math
 import os
 import sys
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "shared"))
-from common import ROOT, data_uri, icons, profile, read, theme, write  # noqa: E402
+from common import ROOT, data_uri, frame, icons, per_row, profile, read, theme, write  # noqa: E402
 
 E = html.escape
 P, THEME, ICONS = profile(), theme(), icons()
 ME, EMAIL, SITE, USER = P["person"], P["email"], P["site_url"], P["github_user"]
 GITHUB = f"https://github.com/{USER}"
+PER_ROW = per_row(P, "website")
 
 # ───────────────────────────── pieces ─────────────────────────────
 
@@ -50,26 +50,13 @@ def spark(cls):
     return f'<svg class="spark {cls}" aria-hidden="true"><use href="#spark"/></svg>'
 
 
-def _frame(t, n=96):
-    """The frame outline at time t (0 to 1). Two waves around a circle, a 4-lobed and an 8-lobed one, swell and
-    fade smoothly, so the outline flows from clover to flower to circle to rounded square and back without stopping."""
-    a4 = .085 * math.cos(2 * math.pi * t)
-    a8 = .045 * math.sin(4 * math.pi * t)
-    pts = []
-    for k in range(n):
-        th = 2 * math.pi * k / n
-        r = 40 * (1 + a4 * math.cos(4 * th) + a8 * math.cos(8 * th))
-        pts.append(f"{r * math.sin(th):.1f} {-r * math.cos(th):.1f}")
-    return "M" + "L".join(pts) + "Z"
-
-
 FRAME_STEPS = 36
 
 
 def avatar():
     """The portrait sits in a frame that keeps changing shape. A gold layer and a plum layer share that shape and
     rock gently behind the photo, which stays upright. The outline is written once and reused for all three."""
-    frames = [_frame(k / FRAME_STEPS) for k in range(FRAME_STEPS)]
+    frames = [frame(k / FRAME_STEPS) for k in range(FRAME_STEPS)]
     morph = f'<animate attributeName="d" dur="20s" repeatCount="indefinite" values="{";".join(frames + frames[:1])}"/>'
     return (f'<div class="avatar"><svg class="ph" viewBox="-53 -53 106 106" role="img" aria-label="Portrait of {E(ME["name"])}">'
             f'<defs><path id="frp" d="{frames[0]}">{morph}</path><clipPath id="ckm"><use href="#frp"/></clipPath></defs>'
@@ -87,8 +74,8 @@ def head(title, hid):
 
 
 def role_of(n):
-    """Small cards alternate rose and amber so that neighbours in the grid differ."""
-    return "rose" if n % 4 in (0, 3) else "amber"
+    """Small cards alternate rose and amber like a chessboard."""
+    return "amber" if sum(divmod(n, PER_ROW)) % 2 else "rose"
 
 
 def split():
@@ -119,7 +106,7 @@ def pcards():
         o.append(f'<button type="button" class="pcard r-{role_of(n)} rv" data-cat="{E(p["category"])}" data-case="{E(p["id"])}" aria-haspopup="dialog">'
                  f'{badge(p["icon"])}<h3>{E(p["title"])}</h3><p>{E(p["short"])}</p><span class="tags">{E(" · ".join(p["tags"]))}</span>'
                  f'<span class="go">{ic("arrow")}</span>{cookie("deco slow")}</button>')
-    return '<div class="pgrid">' + "".join(o) + "</div>"
+    return f'<div class="pgrid per{PER_ROW}">' + "".join(o) + "</div>"
 
 
 def filters():

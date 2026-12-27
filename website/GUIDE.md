@@ -54,6 +54,7 @@ All of these are in `profile.json`, and the README build uses the same file.
 | `images.portrait` | File in `assets/`. See [Pictures](#pictures). |
 | `images.signature` | Optional. Leave it as `""` to show `logo_letter` in the logo instead. |
 | `images.logo_letter` | One letter. Also used in the browser tab icon. |
+| `website.cards_per_row` | `2`, `3` or `4` small project cards side by side on a computer. The default is 3. Smaller screens always show fewer. |
 | `stats` | Exactly 4: `value`, `unit` (may be empty), `label` |
 | `principles` | About 3: `title`, `text` |
 | `toolkit` | About 3 groups: `group`, `items` |
@@ -143,4 +144,4 @@ If the repo already has a site, put the new file on a branch and open a pull req
 | The form says the message could not be sent | `form_url` is wrong, or access is not set to **Anyone**. Open the `/exec` address in a browser: it should say the endpoint is running. |
 | The form says this is the demo page | Set `sample` to `false` and build again. |
 | A name in another script looks different | The included fonts cover Latin letters only; the visitor's own font is used for the rest. |
-| A gap at the end of the project grid | Use a multiple of 3 small projects. |
+| A gap at the end of the project grid | Use a multiple of `website.cards_per_row` small projects, or change that number. |

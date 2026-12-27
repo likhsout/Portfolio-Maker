@@ -4,8 +4,8 @@ Read this before you change how something looks. The style is based on Google's 
 
 ## Layout
 
-- **Website:** a 12-column grid of rounded tiles. The name takes 7 columns and the photo 5. Featured projects also split 7 and 5, small project cards take 4, and number tiles take 3.
-- **README:** GitHub shows pictures at up to about 850 pixels wide. The banner and featured cards use the full width, and small cards sit two in a row.
+- **Website:** a 12-column grid of rounded tiles. The name takes 7 columns and the photo 5. Featured projects also split 7 and 5, small project cards take 4 by default (`website.cards_per_row`), and number tiles take 3.
+- **README:** GitHub shows pictures at up to about 850 pixels wide. The banner and featured cards use the full width, and small cards sit two, three or four in a row (`readme.cards_per_row`). Each choice has its own drawing, made close to the size it is shown at, so the text stays readable. Five would be too narrow for a sentence.
 - Corners are 32 to 44 pixels on cards and 12 on small labels. All four corners of a tile are equal.
 - The layout stacks at 900 pixels and becomes the phone version at 700. A phone in desktop mode reports about 980 pixels, so a higher switch point would give it the stacked layout.
 

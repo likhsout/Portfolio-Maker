@@ -19,14 +19,28 @@ The README uses the same `profile.json` as the website. Most fields are explaine
 
 | Field | Notes |
 | --- | --- |
-| `readme.hero_icon` | The drawing in the banner: a name from `shared/icons.json`, or `android` for the robot's head |
+| `readme.cards_per_row` | `2`, `3` or `4` small cards side by side. The default is 3. See [Cards per row](#cards-per-row). |
+| `readme.banner` | `"flowing"` for the shape that keeps changing, or `"scalloped"` for the slowly turning flower |
+| `readme.hero_icon` | The drawing in the banner: a name from `shared/icons.json`, or `android` for the robot's head, which looks around, tilts, wiggles its antennae and hops |
 | `readme.snake` | `true` adds the animated contribution graph |
-| `readme_short` in a project | Optional. A shorter sentence for the README card, which holds three lines. |
+| `readme_short` in a project | Optional. A shorter sentence for the README card, which holds three or four short lines. |
 | `readme_link` in a project | Optional. Where the card goes, if not to the project's first link. |
 
 If you are making only the README, the website fields can keep their sample values. In that case run `check.py` without `--publish`, and read `dist/github-readme/README.md` yourself for leftover sample text.
 
 Toolkit items get a logo when their name is in `shared/brand-icons.json`; the others show text only. To add one, copy the `d` path of a 24 × 24 icon from [Simple Icons](https://simpleicons.org) and use the exact toolkit name as its key.
+
+## Cards per row
+
+Set `readme.cards_per_row` in `profile.json`, then build again. The website has its own setting, `website.cards_per_row`, so the two can differ.
+
+| Setting | Card | Fits well with | Longest description |
+| --- | --- | --- | --- |
+| `2` | Wide, icon beside the title | 4, 6, 8 or 10 small projects | about 125 characters |
+| `3` | Tall, icon above the title | 3, 6, 9 or 12 | about 85 characters |
+| `4` | Narrow, icon above the title | 4, 8 or 12 | about 90 characters |
+
+The two featured projects are not counted. `check.py` warns when the last row would not be full, and suggests a number that works. On a narrow window or a phone, GitHub puts fewer cards in a row.
 
 ## Publish
 

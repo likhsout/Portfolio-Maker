@@ -16,7 +16,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "shared"))
-from common import MIME, ROOT, icons, profile, theme  # noqa: E402
+from common import MIME, PER_ROW, ROOT, icons, profile, theme  # noqa: E402
 
 errors, warnings = [], []
 SAMPLE = re.compile(r"your-username|example\.com|alex rivera", re.I)
@@ -92,8 +92,13 @@ def check_profile(p):
     feat = sum(bool(x.get("featured")) for x in p["projects"])
     rest = len(p["projects"]) - feat
     need(feat == 2, f"projects: exactly 2 must be featured, found {feat}")
-    if rest % 6:
-        warnings.append(f"projects: {rest} small cards leave a gap. 6 or 12 fill both grids (3 across on the site, 2 across in the README)")
+    for part in ("website", "readme"):
+        n = p.get(part, {}).get("cards_per_row", 3)
+        if need(n in PER_ROW, f"{part}.cards_per_row: use 2, 3 or 4") and rest % n:
+            even = [str(k) for k in PER_ROW if rest % k == 0]
+            warnings.append(f"projects: {rest} small cards with {n} in a row leave a gap in the {part}. Add {n - rest % n} more"
+                            + (f", or set {part}.cards_per_row to {' or '.join(even)}" if even else ""))
+    need(p["readme"].get("banner", "flowing") in ("flowing", "scalloped"), "readme.banner: use flowing or scalloped")
 
     used = [(f"projects.{x.get('id')}", x.get("icon")) for x in p["projects"]] + [(f"services[{i}]", s.get("icon")) for i, s in enumerate(p["services"])]
     used += [(f"projects.{x.get('id')}.links", l.get("icon")) for x in p["projects"] for l in x.get("links", [])]

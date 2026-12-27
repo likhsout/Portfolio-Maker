@@ -34,7 +34,12 @@
     "signature": "",
     "logo_letter": "A"
   },
+  "website": {
+    "cards_per_row": 3
+  },
   "readme": {
+    "cards_per_row": 3,
+    "banner": "flowing",
     "hero_icon": "code",
     "snake": true
   },

@@ -5,8 +5,9 @@ Make a portfolio website and a matching GitHub profile README from one content f
 <a href="https://likhsout.github.io/Portfolio-Maker/"><picture><source media="(prefers-color-scheme: dark)" srcset="./examples/github-readme/assets/dark/hero.svg" /><img src="./examples/github-readme/assets/light/hero.svg" alt="Sample banner made with Portfolio Maker" width="100%" /></picture></a>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./examples/github-readme/assets/dark/card-tempo.svg" /><img src="./examples/github-readme/assets/light/card-tempo.svg" alt="Sample project card" width="49%" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./examples/github-readme/assets/dark/card-pocketledger.svg" /><img src="./examples/github-readme/assets/light/card-pocketledger.svg" alt="Sample project card" width="49%" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./examples/github-readme/assets/dark/card-tempo.svg" /><img src="./examples/github-readme/assets/light/card-tempo.svg" alt="Sample project card" width="272" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./examples/github-readme/assets/dark/card-pocketledger.svg" /><img src="./examples/github-readme/assets/light/card-pocketledger.svg" alt="Sample project card" width="272" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./examples/github-readme/assets/dark/card-reel.svg" /><img src="./examples/github-readme/assets/light/card-reel.svg" alt="Sample project card" width="272" /></picture>
 </p>
 
 | | What you get | Guide |
@@ -16,7 +17,7 @@ Make a portfolio website and a matching GitHub profile README from one content f
 
 **See it:** [demo website](https://likhsout.github.io/Portfolio-Maker/) with sample content · a [real website](https://likhsout.github.io/) and [real README](https://github.com/likhsout) in this design
 
-You can make both or only one.
+You can make both or only one. You can also choose [how many project cards sit in a row](github-readme/GUIDE.md#cards-per-row): 2, 3 or 4.
 
 ## Let a coding agent do it
 

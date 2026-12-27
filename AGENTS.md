@@ -34,6 +34,7 @@ Then ask, in one message, only for what is still missing:
 - A photo (square or taller, face near the centre), and app icons for the two featured projects
 - Optional: a signature image with a transparent background, to use as the site logo
 - Whether to keep the crimson colours
+- How many small cards they want in a row: 2, 3 or 4 (`cards_per_row`). Suggest a number that divides their projects evenly: 3 for nine projects, 4 for eight.
 
 ## Step 2: Fill in `profile.json`
 
@@ -42,7 +43,7 @@ Every field is explained in the guides: [shared and website fields](website/GUID
 | Part | Amount |
 | --- | --- |
 | Featured projects (`"featured": true`) | exactly 2 |
-| Other projects | 6 or 12 fill both grids with no gap |
+| Other projects | a multiple of `cards_per_row`, so that no card is left alone in the last row |
 | `stats` | exactly 4 |
 | `steps` | exactly 4 |
 | `services` | any number; 3, 5 or 6 look best |
