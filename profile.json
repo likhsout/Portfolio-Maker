@@ -1,0 +1,496 @@
+{
+  "sample": true,
+  "person": {
+    "name": "Alex Rivera",
+    "name_lines": [
+      "Alex",
+      "Rivera"
+    ],
+    "short_name": "Alex",
+    "role": "Mobile & Web Developer",
+    "place": "Lisbon, Portugal",
+    "city": "Lisbon",
+    "place_note": "Remote friendly",
+    "timezone": "Europe/Lisbon",
+    "tagline": "I build calm, fast apps and small tools that respect your time.",
+    "seo_description": "Alex Rivera is a developer in Lisbon who builds Flutter apps, native Android apps, web tools and browser extensions. Fast, lightweight and private by default.",
+    "readme_intro": "I'm Alex, a developer in Lisbon. I build mobile apps, web tools and small automations, and I keep them offline-first wherever I can. Right now I'm working on [Inkwell](https://github.com/your-username/inkwell), a plain-text notes app.",
+    "availability": "Available for new projects",
+    "open_to": "Open to freelance work and internships",
+    "languages": "Happy to talk in English or Portuguese"
+  },
+  "github_user": "your-username",
+  "email": "alex@example.com",
+  "site_url": "https://your-username.github.io/",
+  "socials": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/your-username",
+      "icon": "user"
+    }
+  ],
+  "images": {
+    "portrait": "portrait.svg",
+    "signature": "",
+    "logo_letter": "A"
+  },
+  "readme": {
+    "hero_icon": "code",
+    "snake": true
+  },
+  "stats": [
+    {
+      "value": "12",
+      "unit": "",
+      "label": "Public repositories on GitHub"
+    },
+    {
+      "value": "3",
+      "unit": "langs",
+      "label": "Dart, Kotlin and TypeScript do most of my work"
+    },
+    {
+      "value": "4",
+      "unit": "+ yrs",
+      "label": "Building things for phones and the web"
+    },
+    {
+      "value": "0",
+      "unit": "",
+      "label": "Trackers in anything I build"
+    }
+  ],
+  "about": [
+    "I'm Alex, a developer in Lisbon. I started by taking apps apart to see how they worked, and ended up building my own.",
+    "Today I build Flutter and native Android apps, web tools and browser extensions.",
+    "I also write small Python scripts for the boring parts of life, like turning messy spreadsheets into clean data."
+  ],
+  "principles": [
+    {
+      "title": "Private by default",
+      "text": "Data stays on the device unless there is a good reason to move it."
+    },
+    {
+      "title": "Small on purpose",
+      "text": "Light builds and fast starts, kind to low-end phones."
+    },
+    {
+      "title": "Clarity over cleverness",
+      "text": "Plain, readable code and honest interfaces."
+    }
+  ],
+  "toolkit": [
+    {
+      "group": "Languages",
+      "items": [
+        "Dart",
+        "Kotlin",
+        "TypeScript",
+        "Python",
+        "JavaScript"
+      ]
+    },
+    {
+      "group": "Apps and UI",
+      "items": [
+        "Flutter",
+        "Jetpack Compose",
+        "React",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "Node.js",
+        "SQLite",
+        "Linux",
+        "GitHub Actions",
+        "Git"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "icon": "phone",
+      "title": "Flutter Apps",
+      "text": "One codebase, a native feel everywhere, from idea to signed build.",
+      "points": [
+        "Material 3 design that follows your brand",
+        "Offline-first storage and backup",
+        "Search, filters and stats screens"
+      ],
+      "tags": [
+        "Flutter",
+        "Dart"
+      ],
+      "form_value": "Flutter app"
+    },
+    {
+      "icon": "android",
+      "title": "Native Android",
+      "text": "Kotlin and Jetpack Compose apps that stay fast on low-end phones.",
+      "points": [
+        "Material You theming",
+        "Room and SQLite storage",
+        "Play Store ready builds"
+      ],
+      "tags": [
+        "Kotlin",
+        "Compose"
+      ],
+      "form_value": "Android app"
+    },
+    {
+      "icon": "globe",
+      "title": "Web Apps & Sites",
+      "text": "Fast, responsive sites and single-purpose tools.",
+      "points": [
+        "Mobile-first layouts",
+        "React and TypeScript, or plain HTML",
+        "Deployed on any static host"
+      ],
+      "tags": [
+        "React",
+        "TypeScript"
+      ],
+      "form_value": "Website / web app"
+    },
+    {
+      "icon": "puzzle",
+      "title": "Browser Extensions",
+      "text": "Manifest V3 extensions that do one job well.",
+      "points": [
+        "Local-only storage",
+        "No remote scripts",
+        "Popup and options pages"
+      ],
+      "tags": [
+        "Manifest V3"
+      ],
+      "form_value": "Browser extension"
+    },
+    {
+      "icon": "terminal",
+      "title": "Python Automation",
+      "text": "Small command-line programs that remove repetitive work.",
+      "points": [
+        "Excel and CSV parsing",
+        "Data cleanup and formatting",
+        "Scripts you run with one command"
+      ],
+      "tags": [
+        "Python"
+      ],
+      "form_value": "Python automation"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Discover",
+      "text": "We talk through the idea, who it is for and what has to work on day one."
+    },
+    {
+      "title": "Plan & design",
+      "text": "Screens, data and scope are agreed before any code."
+    },
+    {
+      "title": "Build",
+      "text": "Small milestones, shared early, with a preview you can try."
+    },
+    {
+      "title": "Ship & support",
+      "text": "Release, a clean handover with docs, and fixes afterwards."
+    }
+  ],
+  "contact": {
+    "heading": "Have a project in mind? Let's build it.",
+    "text": "Tell me what you need. I read every message and reply personally.",
+    "form_url": "",
+    "formsubmit_fallback": false
+  },
+  "categories": [
+    {
+      "key": "flutter",
+      "label": "Flutter"
+    },
+    {
+      "key": "android",
+      "label": "Android"
+    },
+    {
+      "key": "web",
+      "label": "Web"
+    },
+    {
+      "key": "extensions",
+      "label": "Extensions"
+    }
+  ],
+  "projects": [
+    {
+      "id": "trailmark",
+      "featured": true,
+      "eyebrow": "Flagship",
+      "app_icon": "app-trailmark.svg",
+      "stats": [
+        {
+          "value": "1K+",
+          "label": "Downloads"
+        },
+        {
+          "value": "4.8★",
+          "label": "Rating"
+        },
+        {
+          "value": "60",
+          "label": "Reviews"
+        }
+      ],
+      "icon": "pin",
+      "category": "android",
+      "title": "Trailmark",
+      "short": "Offline hiking maps that keep working where the signal stops.",
+      "tags": [
+        "Kotlin",
+        "Jetpack Compose",
+        "SQLite"
+      ],
+      "kicker": "Flagship · Android app",
+      "tagline": "Offline hiking maps that keep working where the signal stops.",
+      "overview": "Trailmark stores hiking maps on the phone, so routes and notes are available with no connection.",
+      "highlights": [
+        "Maps download once and work offline.",
+        "Routes record in the background with low battery use.",
+        "Notes and photos attach to any point."
+      ],
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Room"
+      ],
+      "links": [
+        {
+          "label": "View repository",
+          "url": "https://github.com/your-username/trailmark",
+          "icon": "github"
+        }
+      ]
+    },
+    {
+      "id": "inkwell",
+      "featured": true,
+      "eyebrow": "Now building",
+      "app_icon": "app-inkwell.svg",
+      "stats": [],
+      "icon": "pen",
+      "category": "flutter",
+      "title": "Inkwell",
+      "short": "A plain-text notes app that opens instantly and stays out of the way.",
+      "tags": [
+        "Flutter",
+        "Dart"
+      ],
+      "kicker": "Now building · Notes app",
+      "tagline": "A plain-text notes app that opens instantly and stays out of the way.",
+      "overview": "Inkwell keeps every note as a plain text file you own.",
+      "highlights": [
+        "Notes are ordinary files.",
+        "Search is instant, even offline.",
+        "No account needed."
+      ],
+      "stack": [
+        "Flutter",
+        "Dart",
+        "SQLite"
+      ],
+      "links": [
+        {
+          "label": "View repository",
+          "url": "https://github.com/your-username/inkwell",
+          "icon": "github"
+        }
+      ]
+    },
+    {
+      "id": "tempo",
+      "icon": "music",
+      "category": "flutter",
+      "title": "Tempo",
+      "short": "An offline music player with a clean queue and a sleep timer.",
+      "tags": [
+        "Flutter",
+        "Dart"
+      ],
+      "kicker": "Flutter app · Music",
+      "tagline": "An offline music player with a clean queue and a sleep timer.",
+      "overview": "Tempo plays the music already on your phone and never asks for the internet.",
+      "highlights": [
+        "Queue you can reorder by dragging.",
+        "Sleep timer.",
+        "Folder and album views."
+      ],
+      "stack": [
+        "Flutter",
+        "Dart"
+      ],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/your-username/tempo",
+          "icon": "github"
+        }
+      ]
+    },
+    {
+      "id": "pocketledger",
+      "icon": "wallet",
+      "category": "flutter",
+      "title": "Pocket Ledger",
+      "short": "A small offline money tracker with monthly budgets.",
+      "tags": [
+        "Flutter",
+        "SQLite"
+      ],
+      "kicker": "Flutter app · Finance",
+      "tagline": "A small offline money tracker with monthly budgets.",
+      "overview": "Pocket Ledger records spending in a few taps and keeps it on the device.",
+      "highlights": [
+        "Monthly budgets.",
+        "CSV export.",
+        "No account."
+      ],
+      "stack": [
+        "Flutter",
+        "SQLite"
+      ],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/your-username/pocket-ledger",
+          "icon": "github"
+        }
+      ]
+    },
+    {
+      "id": "reel",
+      "icon": "film",
+      "category": "android",
+      "title": "Reel",
+      "short": "A personal movie and series tracker.",
+      "tags": [
+        "Kotlin",
+        "Jetpack Compose"
+      ],
+      "kicker": "Android app · Tracker",
+      "tagline": "A personal movie and series tracker.",
+      "overview": "Reel remembers what you watched and what comes next.",
+      "highlights": [
+        "Watch lists.",
+        "Episode progress.",
+        "Backup to a file."
+      ],
+      "stack": [
+        "Kotlin",
+        "Jetpack Compose"
+      ],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/your-username/reel",
+          "icon": "github"
+        }
+      ]
+    },
+    {
+      "id": "quietweb",
+      "icon": "block",
+      "category": "extensions",
+      "title": "Quiet Web",
+      "short": "A Manifest V3 extension that hides distracting page parts.",
+      "tags": [
+        "JavaScript",
+        "MV3"
+      ],
+      "kicker": "Browser extension",
+      "tagline": "A Manifest V3 extension that hides distracting page parts.",
+      "overview": "Quiet Web hides the parts of a page you choose, and remembers your choice.",
+      "highlights": [
+        "Point and click to hide.",
+        "Rules stay local.",
+        "Import and export."
+      ],
+      "stack": [
+        "JavaScript",
+        "Manifest V3"
+      ],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/your-username/quiet-web",
+          "icon": "github"
+        }
+      ]
+    },
+    {
+      "id": "sheetwise",
+      "icon": "table",
+      "category": "web",
+      "title": "Sheetwise",
+      "short": "Turns messy spreadsheets into clean, filterable tables.",
+      "tags": [
+        "TypeScript",
+        "React"
+      ],
+      "kicker": "Web tool",
+      "tagline": "Turns messy spreadsheets into clean, filterable tables.",
+      "overview": "Sheetwise reads a spreadsheet in the browser and gives back tidy data.",
+      "highlights": [
+        "Runs in the browser.",
+        "CSV and JSON export.",
+        "Nothing is uploaded."
+      ],
+      "stack": [
+        "TypeScript",
+        "React"
+      ],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/your-username/sheetwise",
+          "icon": "github"
+        }
+      ]
+    },
+    {
+      "id": "codeguard",
+      "icon": "shield",
+      "category": "web",
+      "title": "Codeguard",
+      "short": "Offline two-factor codes, encrypted in the browser.",
+      "tags": [
+        "TypeScript",
+        "WebCrypto"
+      ],
+      "kicker": "Web app · Security",
+      "tagline": "Offline two-factor codes, encrypted in the browser.",
+      "overview": "Codeguard stores two-factor secrets encrypted on your own device.",
+      "highlights": [
+        "Encrypted with WebCrypto.",
+        "Works offline.",
+        "Encrypted export."
+      ],
+      "stack": [
+        "TypeScript",
+        "WebCrypto"
+      ],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/your-username/codeguard",
+          "icon": "github"
+        }
+      ]
+    }
+  ]
+}

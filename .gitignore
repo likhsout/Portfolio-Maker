@@ -26,3 +26,9 @@ assets/*-original.*
 # Temp Scratch Files
 scratch/
 .system_generated/
+
+# Built output and the downloaded font
+dist/
+github-readme/fonts/
+preview-*.html
+__pycache__/
